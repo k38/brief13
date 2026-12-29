@@ -1,0 +1,15 @@
+# 第6章を足す（戦いのない章。作業2つ）。ch01.py 〜 ch05.py のあとに動かす。顔は kaodata.js にある
+import os
+H=os.path.dirname(os.path.abspath(__file__));os.chdir(os.path.join(H,'..'))
+exec(open('chapters/lib.py',encoding='utf-8').read())
+C='chapters/c06/';rd=lambda n:open(C+n,encoding='utf-8').read().rstrip('\n')
+exec(rd('data.py'))
+people(PEOPLE);chart(CHART);events(EVENTS);yomi(YOMI);kn(KN);nb(NB);on(ON);ht(HT);bef("};/*NAMES*/",","+NAMES)
+rep("'yome','oi','hil','tio','kin'],P=","'yome','oi','hil','tio','kin','lui'],P=")
+rep("\n for(const n of ['haha','yome','oi','hil','tio','kin'])ori(","\n"+rd('yak6.js')+"\n for(const n of ['haha','yome','oi','hil','tio','kin','lui'])ori(")
+rep("const cams={tio:[","const cams={lui:[0,.85,-.5,.05,1.05,5.6],tio:[")
+scene(rd('scenes.js'),"zara:scZara,pamp:scPamp,ron:scRon,uta:scUta")
+mapv(MAPR,LAB,CAM,'',TEXV)
+story(rd('story.js'));works(rd('work.js'))
+rep("つぎの章：ピレネーの谷（準備中）'}","つぎの章：ピレネーの谷'},\n"+CH)
+save();print(len(s))

@@ -21,6 +21,13 @@ async def main():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
+          if CI=='6' and await pg.locator('#wk .opt').count() and not await pg.locator('#wk .opt[data-v=ok]').count():
+            o=await pg.evaluate("()=>[...document.querySelectorAll('#wk .opt')].map(e=>e.dataset.v)");await pg.screenshot(path=f'/tmp/st_6_k{K4}.png');K4+=1
+            if 'y1' in o: await J(f"#wk .opt[data-v=y{min(4,K4)}]");await pg.wait_for_timeout(1500)
+            else:
+              for v in 'bcde': await J(f"#wk .opt[data-v={v}]");await pg.wait_for_timeout(250)
+              await pg.screenshot(path='/tmp/st_6_uta.png');await J('#wk .wkgo');await pg.wait_for_timeout(700)
+            continue
           if await pg.locator('#wk .opt').count() and not await pg.locator('#wk .opt[data-v=ok]').count():
             # 第4章の包囲：1回目はわざと失敗し、そのあとは良い組み合わせ
             await pg.screenshot(path=f'/tmp/st_{CI}_k{K4}.png');bad=['seme','mura'];o=await pg.evaluate("()=>[...document.querySelectorAll('#wk .opt')].map(e=>e.dataset.v)")
