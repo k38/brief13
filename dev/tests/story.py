@@ -21,6 +21,10 @@ async def main():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
+          if CI=='7' and await pg.locator('#wk button[data-v=hint]').count():
+            SEQ=getattr(sys,'sq',None) or ['hint','o','go','y','go','go','o','go','y','go','k','go','go','y','go'];sys.sq=SEQ
+            while SEQ and SEQ[0]=='x':SEQ.pop(0)
+            v=SEQ.pop(0) if SEQ else 'go';await pg.screenshot(path=f'/tmp/st_7_o{k:02d}.png');await J(f'#wk button[data-v={v}]');await pg.wait_for_timeout(1500 if v=='go' else 300);continue
           if CI=='6' and await pg.locator('#wk .opt').count() and not await pg.locator('#wk .opt[data-v=ok]').count():
             o=await pg.evaluate("()=>[...document.querySelectorAll('#wk .opt')].map(e=>e.dataset.v)");await pg.screenshot(path=f'/tmp/st_6_k{K4}.png');K4+=1
             if 'y1' in o: await J(f"#wk .opt[data-v=y{min(4,K4)}]");await pg.wait_for_timeout(1500)

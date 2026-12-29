@@ -1,0 +1,21 @@
+# 第7章を足す。ch01.py 〜 ch06.py のあとに動かす。顔は kaodata.js にある
+import os
+H=os.path.dirname(os.path.abspath(__file__));os.chdir(os.path.join(H,'..'))
+exec(open('chapters/lib.py',encoding='utf-8').read())
+C='chapters/c07/';rd=lambda n:open(C+n,encoding='utf-8').read().rstrip('\n')
+exec(rd('data.py'))
+people(PEOPLE);chart(CHART);events(EVENTS);yomi(YOMI);kn(KN);ht(HT);bef("};/*NAMES*/",","+NAMES)
+rep("wilp:{c:'#e4dcc6'",SP+",wilp:{c:'#e4dcc6'")
+rep("'tio','kin','lui'],P=","'tio','kin','lui','rusu'],P=")
+rep("\n for(const n of ['haha','yome','oi','hil','tio','kin','lui'])ori(","\n"+rd('yak7.js')+"\n for(const n of ['haha','yome','oi','hil','tio','kin','lui','rusu'])ori(")
+rep("const cams={lui:[","const cams={rusu:[0,.88,-.5,.05,.95,5.7],lui:[")
+scene(rd('scenes.js'),"rai:scRai,boh:scBoh,kan:scKan,par:scPar")
+mapv(MAPR,LAB,CAM)
+story(rd('story.js'));works(rd('work.js'));battle(rd('battle.js'),BATTLE,LOSE)
+rep("つぎの章：燃えるライン川（準備中）'}","つぎの章：燃えるライン川'},\n"+CH)
+# 戦い：マスの進みにくさを戦いごとに変える（tc）、下がる敵の札
+rep("TER[k].d=(def.td&&k in def.td)?def.td[k]:TERD[k];}","TER[k].d=(def.td&&k in def.td)?def.td[k]:TERD[k];TER[k].c=(def.tc&&k in def.tc)?def.tc[k]:TERC[k];}")
+rep("const TERE={},TERD={};for(const k in TER){","const TERE={},TERD={},TERC={};for(const k in TER){TERC[k]=TER[k].c;")
+rep("const tags=[];if(u.climb","const tags=[];if(u.nige)tags.push('下がっている 守-3');if(u.climb")
+rep("cam:H<=10?[0,0,.6,0,16,12]","cam:def.hiki?[0,0,.6,0,16*def.hiki,12*def.hiki]:H<=10?[0,0,.6,0,16,12]")
+save();print(len(s))

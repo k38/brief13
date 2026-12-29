@@ -4,7 +4,7 @@
 
 ## このゲームでの作り方
 - **`src.html` は、じかに書きかえない。** `chapters/base.html`（しくみと部品）と `chapters/c01/`（序章と第1章の中身）を直し、`python3 chapters/ch01.py` → `python3 build.py` → `node --check /tmp/g.js`。毎回、作り直す。
-- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/kao.py`（章がふえたら、続けて順に）。次の章は `ch07.py`・`c07/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
+- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/kao.py`（章がふえたら、続けて順に）。次の章は `ch07.py`・`c07/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief13 に push される）。保存の名前は `karl_v1`、デバッグは `?debug=1`（`karl_debug`）。
 - 地図：経度 -7〜24・緯度 39.5〜58（`geo/ext2.js`）。1度 `MK=3.2`、東西のちぢみ `CF=.66`。変化は eu/rom/fra/alp/muk/tik/wake/aki/mon/ang/hun/kaw/gas/owa。
 - 地図の写真は、カメラが動き終わるまで待つ：`WAIT=9000 python3 tests/utusu.py map,gas`。
@@ -26,6 +26,8 @@
 - 第5章の戦い `wese`：`dai:1` の「大工の兵」が、となりの `X`（深い川）を `g`（舟の橋）にする（`ume` のしくみ）。`rs:1` の岸の隊は、`onEnemy` で、浅瀬に2部隊以上なら浅瀬の前、そうでなければ橋の前へ動く。`td:{r:-3}` で、マスの守りを戦いごとに変えられる。土手の上 `I` に3部隊で勝ち。攻めると4〜8ターン。何もしないと、10ターンめから敵が川をわたって来て、負ける。
 - 第6章（戦いなし、`ch06.py`・`c06/`）：場面 `zara`(base/mon 門の上) `pamp` `ron`(base/wak/yube/yoru/asa、`y1`〜`y4` は作業のカメラ) `uta`、`yak:lui`（`c06/yak6.js`）。地図 `sara`。部品：`taoreK` 横だおしの荷車、`otiisi` 落とされた石、`sasari` ささった槍、`asiato` 足あと、`tukaM` 墓、`yurikago`。
 - 第6章の作業：`tani6`（4つの手がかりを調べてから、何が起きたかを考える。カメラは `camTo(SC.ron.cams.y1)`）、`uta6`（歌で変えられた所を、いくつでもえらぶ）。人物の顔は、各章の data ではなく `kaodata.js` にだけ書く（`NAMES` は `bef("};/*NAMES*/",…)`）。`tests/story.py 6 pre` は5分ほどかかる。
+- 第7章（戦い `boho`、`ch07.py`・`c07/`）：場面 `rai`(base 焼けた岸/wata 舟でわたる) `boh`(base/ato/nige) `kan`（ふたりの幼い王）`par`（アルクイン）、`yak:rusu`。地図 `rhi` `med`。部品：`watasi` 渡し舟、`honM(0/1)` 本、`tukueM` 机、`dote(w)` 戦いの盤の土の壁。作業 `ookami`（川わたりのなぞなぞ、SVG）。
+- 第7章の戦い：壁に2部隊が上がると、敵のターンのはじめ（`enemyBO`）に守り手がつぎの壁へ下がる。下がるあいだ `u.nige`＝守-3。戦いごとの新しい設定は `tc:{マス:進みにくさ}` と `hiki:1.12`（盤のカメラを引く。わきのマスまで見せたい時）。
 
 ## 顔の描き分け（km さん 12/29「同じような顔がくり返し出ると、間違い探しのように混乱する」）
 - `chapters/kaolib.js`（部品）と `chapters/kaodata.js`（ひとりずつ）。`python3 chapters/kao.py` を、**全部の章のあと、build.py の前**に動かす。各章の `POR` の古い絵は、ここで置きかわる。
