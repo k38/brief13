@@ -15,12 +15,16 @@ async def main():
     if PH=='post':
       await pg.evaluate("()=>document.querySelector('#dskip').click()");await pg.wait_for_timeout(500);await pg.evaluate("()=>document.querySelector('#dlg').click()");await pg.wait_for_timeout(300);await pg.evaluate("()=>document.querySelector('#dlg').click()");await pg.wait_for_timeout(800)
       await pg.click('#card button');await pg.wait_for_timeout(2500);await pg.evaluate("()=>{window.__win('ok')}");await pg.wait_for_timeout(5500);await pg.click('#rgo');await pg.wait_for_timeout(1500)
-    n=0;J=lambda s:pg.evaluate("(s)=>{const e=document.querySelector(s);e&&e.click()}",s)
+    n=0;K4=0;J=lambda s:pg.evaluate("(s)=>{const e=document.querySelector(s);e&&e.click()}",s)
     for i in range(90):
       if await pg.locator('#wk.on').count():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
+          if await pg.locator('#wk .opt').count() and not await pg.locator('#wk .opt[data-v=ok]').count():
+            # 第4章の包囲：1回目はわざと失敗し、そのあとは良い組み合わせ
+            await pg.screenshot(path=f'/tmp/st_{CI}_k{K4}.png');bad=['seme','mura'];o=await pg.evaluate("()=>[...document.querySelectorAll('#wk .opt')].map(e=>e.dataset.v)")
+            v=next(x for x in (bad if K4<2 else [])+['kai','tuna','koya','nig','kazoku','hatake'] if x in o);K4+=1;await J(f'#wk .opt[data-v={v}]');await pg.wait_for_timeout(1500);await pg.screenshot(path=f'/tmp/st_{CI}_K{K4}_{v}.png');continue
           if await pg.locator('#wk .opt').count():
             if not tried:
               tried=True;await pg.screenshot(path=f'/tmp/st_{CI}_w{k}.png')
@@ -31,7 +35,7 @@ async def main():
             await pg.screenshot(path=f'/tmp/st_{CI}_g{k}.png')
             await pg.evaluate("()=>new Promise(r=>{const f=()=>{const u=document.querySelector('#wk u');if(!u){r();return;}if(parseFloat(u.style.left)>84){document.querySelector('#wk .wkgo').click();r();}else setTimeout(f,4);};f();})")
             await pg.wait_for_timeout(350);await pg.screenshot(path=f'/tmp/st_{CI}_h{k}.png');continue
-          if await pg.locator('#wk .wkgo:not([disabled])').count(): await pg.screenshot(path=f'/tmp/st_{CI}_e.png');await J('#wk .wkgo');await pg.wait_for_timeout(900);continue
+          if await pg.locator('#wk .wkgo:not([disabled])').count(): await pg.screenshot(path=f'/tmp/st_{CI}_e{i}_{k}.png');await J('#wk .wkgo');await pg.wait_for_timeout(900);continue
           await pg.wait_for_timeout(400)
         continue
       if await pg.locator('#card.on').count():

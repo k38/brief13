@@ -4,7 +4,7 @@
 
 ## このゲームでの作り方
 - **`src.html` は、じかに書きかえない。** `chapters/base.html`（しくみと部品）と `chapters/c01/`（序章と第1章の中身）を直し、`python3 chapters/ch01.py` → `python3 build.py` → `node --check /tmp/g.js`。毎回、作り直す。
-- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py`（章がふえたら、続けて順に）。次の章は `ch04.py`・`c04/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
+- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py`（章がふえたら、続けて順に）。次の章は `ch05.py`・`c05/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief13 に push される）。保存の名前は `karl_v1`、デバッグは `?debug=1`（`karl_debug`）。
 - 地図：経度 -7〜24・緯度 39.5〜58（`geo/ext2.js`）。1度 `MK=3.2`、東西のちぢみ `CF=.66`。変化は eu/rom/fra/alp/muk/tik/wake/aki/mon/ang/hun/kaw/gas/owa。
 - 地図の写真は、カメラが動き終わるまで待つ：`WAIT=9000 python3 tests/utusu.py map,gas`。
@@ -20,6 +20,8 @@
 
 - 第3章の場面（`c03/scenes.js`）：`roma` `gene` `touge` `kabe`(base/yoru/nige/tuno) `pavi`、`yak`(tio/kin は `c03/yak3.js`)。地図 had/pet/two/sus/pav、色分け `ita`。部品：`kabeS` 石の壁、`kabeMon(高さ,1で開く)` 門、`oyumi` いしゆみ、`tategoto` 琴、`gake` 谷の両がわの斜面。旗 `lo`、軍勢 `gun(…,'l')` ＝ランゴバルド。
 - 第3章の戦い `susa`：`onEnemy`（敵のターンのはじめに呼ばれる）で、壁の前（y=4〜6・x≦5）に味方が2部隊以上いるかを数え、王のまわりの兵（`rs:1`）が壁を見るか、山道の出口をふさぐかを決める。`climb:1` の部隊だけが `v`（けわしい山道）を通れる。攻めると7ターン・評価A、何もしないと敗北。
+- 第4章（戦いなし、`ch04.py`・`c04/`）：場面 `jin`(aki/fuyu/haru/natu/kazo/yoi) `vero` `romo`(base/aruku) `petro`(base/ue) `aku`、`roma:chika` は `c03/scenes.js` に足した。地図 pvm/ver/rom4/lom、色分け `hut`（二つの国の王）。部品：`akumon` 開いた門と町、`jinkoya`、`jujika`、`syuro`、`seibako` 墓、`paviM` パヴィアの城壁。
+- 第4章の作業 `kakoA/kakoF/kakoH`（`c04/work.js`）：秋・冬・春に、4つの中から2つえらぶ。食べ物・兵の元気・町の囲みの数字は `KKS` の `d`（えらんだとき）と `loss`（季節のおわり）。どれかが0になると、その季節をやり直し。0に近いまま次へ行っても、はじめは3にもどす（行きどまりをなくすため）。えらんだ物は `SC.jin.api.on` に入り、陣の景色に残る。`jujika4` は馬をおりる場面。`tests/story.py 4 pre` は、はじめの秋をわざと失敗する。
 
 ## 12/29 の直し（km さんの指摘）
 - **馬に乗る人**：立ち姿を馬に重ねない。聖職者と子どもも `soldier('種類:ride')`（すそが両がわにたれ、足が見える）。場面では `noruK`。たづなは、馬の口から手の位置まで計算して引く（`pon`）。
