@@ -4,7 +4,7 @@
 
 ## このゲームでの作り方
 - **`src.html` は、じかに書きかえない。** `chapters/base.html`（しくみと部品）と `chapters/c01/`（序章と第1章の中身）を直し、`python3 chapters/ch01.py` → `python3 build.py` → `node --check /tmp/g.js`。毎回、作り直す。
-- 次の章は `ch02.py`・`c02/` を作り、`ch01.py` のあとに続けて実行する（道具は `chapters/lib.py`）。戦いのある章の手本は `c01/battle.js`。
+- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py`（章がふえたら、続けて順に）。次の章は `ch03.py`・`c03/` を、`ch02.py`・`c02/` を手本に作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief13 に push される）。保存の名前は `karl_v1`、デバッグは `?debug=1`（`karl_debug`）。
 - 地図：経度 -7〜24・緯度 39.5〜58（`geo/ext2.js`）。1度 `MK=3.2`、東西のちぢみ `CF=.66`。変化は eu/rom/fra/alp/muk/tik/wake/aki/mon/ang/hun/kaw/gas/owa。
 - 地図の写真は、カメラが動き終わるまで待つ：`WAIT=9000 python3 tests/utusu.py map,gas`。
@@ -12,6 +12,11 @@
 - 場面（`c01/scenes.js`）：`osya` 牛車の王、`yak` 館の部屋、`yuki` 雪の道（作業 `mukae`）、`pon` ポンティオン、`kyo` 教会、`oka` 川べりの丘、`monc` 別れ道、`ang` アングレーム、`mori` 森、`kawa` 川の岸、`fron` とりで作り。
 - 新しい部品：`yakataF` 木の館、`basiF` 教会、`karaK`・`horoK` 車、`kobune` 小舟、`noruK` 騎馬、`yukiG` 雪の地面、`yukiki` 雪の木。
 - 第1章の戦い `dordo`（8×10）：林に待ちぶせ4部隊（`lurk`）、3マス先まで見つける猟師の老人（`scout:1`）、投げ槍の騎兵（`mode:'kite'`）。しんがりの隊長（`kill:['to']`）を退けると勝ち。5ターンめにフナルドの舟が去り、敵が前へ。9ターンめから1つおきに増援。攻めると6ターン・評価B、何もしないと敗北。
+
+- 第2章の場面（`c02/scenes.js`）：`tabi`(base/fuyu) `cor`(base/hitori) `worm` `erz`(base/ue) `hasira`(base/kiru/kare/mizu) `vez`(base/waka)、`yak`(haha/yome/oi/hil は `c02/yak2.js`)。地図は sel/fut/ger/sax/zak/ves、色分け `zen`。
+- 第2章の部品：`doruiM` 丸太でおさえた土の壁、`kusaya` ザクセンの家、`hasiraM` イルミンスール（想像）、`maru1` 丸太1本。女の人の立ち絵は `onnaP`。しずんだ顔のカールは `karl_s`。
+- **イルミンスールを、左右に枝のひらいた形の印で描かない**（後の時代の想像で、いまは極右の団体が使うことがある）。
+- 第2章の戦い `eres`：`logPlan` が次に丸太の落ちる列を決めて赤くし、`logRoll` が次のターンのはじめに落とす（最初に当たった部隊に8）。岩 `K` で止まる。ザクセンの兵がいる列には落とさない。台 `A` の「丸太を落とす兵」を退けると止まる。`ono:1` の兵だけが、さく `X` を切れる（`umeW`）。`te:{…}` で、マスの高さを戦いごとに変えられる。`onRout(u)` は部隊が退いた時の合図。攻めると5ターン・評価A、何もしないと敗北。
 
 ## 曲（km さんの決定）
 - 物語（ナレーション・会話・タイトル）＝ The Mantle of Rule（`mantle.mp3`）。戦い＝ Before The Shield Wall Breaks（`shield.mp3`）。
