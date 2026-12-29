@@ -21,6 +21,8 @@ async def main():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
+          if CI=='8' and await pg.locator('#wk .opt').count():
+            await pg.screenshot(path=f'/tmp/st_8_n{k:02d}.png');o=await pg.evaluate("()=>[...document.querySelectorAll('#wk button')].map(e=>e.dataset.v)");K4+=1;await J('#wk button[data-v=go]' if 'go' in o and K4>5 else f"#wk .opt[data-v={'wbokm'[(K4-1)%5]}]");await pg.wait_for_timeout(400);await pg.screenshot(path=f'/tmp/st_8_m{k:02d}.png');continue
           if CI=='7' and await pg.locator('#wk button[data-v=hint]').count():
             SEQ=getattr(sys,'sq',None) or ['hint','o','go','y','go','go','o','go','y','go','k','go','go','y','go'];sys.sq=SEQ
             while SEQ and SEQ[0]=='x':SEQ.pop(0)
