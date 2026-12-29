@@ -1,0 +1,17 @@
+ const ROM=[12.5,41.9],PON=[4.75,48.78],SDE=[2.36,48.94],ROU=[1.1,49.44],MON=[0.0,46.88],ANG=[.16,45.65],FRO=[-.28,44.93],BOR=[-.58,44.84];
+ const blu=()=>new THREE.MeshPhongMaterial({color:'#7ab4ff',emissive:'#1f4a9a',depthTest:false,transparent:true}),grn=()=>new THREE.MeshPhongMaterial({color:'#8fdc7a',emissive:'#256a1c',depthTest:false,transparent:true});
+ const R={};
+ R.eu=grp();R.eu.add(hring(6.1,50.7,'#ffd25a',3.0));
+ R.rom=grp(pinM(...ROM,'#f4f0e6'));
+ R.fra=grp();R.fra.add(hring(...PON,'#ffd25a',1.4));
+ R.alp=grp(route([[12.4,42.1],[11.2,43.8],[9.3,45.1],[7.6,45.6]],ym,.16),route([[7.2,45.9],[6.9,46.3],[6.0,47.2],[4.95,48.5]],ym,.16));R.alp.add(hring(...ROM,'#ffffff',1.2),hring(7.17,45.87,'#ff7a5a',.9),hring(...PON,'#ffd25a',1.1));R.alp.children[3].userData.at=1;R.alp.children[4].userData.at=2;
+ R.muk=grp(route([[4.85,48.62],[5.2,48.1],[5.5,47.6],[5.75,47.35]],red,.11),route([[6.95,46.3],[6.5,46.75],[6.0,47.15]],ym,.11));R.muk.add(hring(...PON,'#ffffff',.9));
+ R.tik=grp(route([[4.8,48.4],[5.2,46.6],[6.0,45.5],[7.4,45.1],[8.8,45.15]],red,.16),route([[3.0,48.4],[2.0,47.2],[1.4,46.0],[1.0,45.2]],red,.16));R.tik.add(hring(...ROM,'#ffffff',1.2));
+ R.wake=grp(hring(3.0,49.58,'#ffffff',.8),hring(3.33,49.38,'#ffd25a',.8));
+ R.aki=grp();R.aki.add(hring(1.0,45.9,'#ffd25a',2.6));
+ R.mon=grp(route([[1.0,49.2],[.8,48.3],[.4,47.5],[.05,47.05]],red,.12),route([[3.2,49.2],[2.6,48.0],[1.4,47.2],[.25,46.9]],grn(),.12));R.mon.add(hring(...MON,'#ffd25a',.8));
+ R.ang=grp(route([[0.0,46.7],[.05,46.2],[.14,45.82]],red,.09));R.ang.add(hring(...ANG,'#ffd25a',.7));
+ R.hun=grp(route([[.9,45.7],[1.2,45.35],[.7,45.25]],ym,.06),route([[.6,45.2],[.75,44.98],[.2,45.1]],ym,.06),route([[.2,45.62],[.55,45.5],[.6,45.3]],red,.06));R.hun.add(hring(...ANG,'#ffffff',.5));
+ R.kaw=grp(route([[.12,45.55],[.02,45.3],[-.12,45.08]],red,.07));R.kaw.add(hring(-.2,44.96,'#ffd25a',.5));R.kaw.children[1].userData.at=1;
+ R.gas=grp(route([[-.2,44.88],[-.2,44.6],[-.1,44.3],[.1,43.95]],ym,.075));R.gas.add(hring(...FRO,'#ffffff',.5),hring(.2,43.75,'#d09aff',1.0));
+ R.owa=grp(route([[0.0,45.4],[.3,46.8],[.7,48.2],[1.1,49.2]],red,.12));

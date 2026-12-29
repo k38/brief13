@@ -1,0 +1,1 @@
+const NAMES={karl:'カール',karl_k:'カール',karl_c:'カール',pipin:'ピピン',berta:'ベルトラダ',stef:'教皇ステファヌス',carl:'カールマン',carl_c:'カールマン',bern:'ベルンハルト',bern_k:'ベルンハルト',hun:'フナルド',hun_k:'フナルド',lup:'ルプス',ryosi:'猟師の老人',taicho:'しんがりの隊長',kerai:'家来'};/*NAMES*/

@@ -1,0 +1,21 @@
+KN
+ kar:{c:'#a8352c',m:'#a8352c',md:'#962c24',h:'#5a5a6a',hl:'bare',hr:'#a87c44',hs:'bowl',w:'bare',cp:'#2a4a86'},kark:{c:'#a8352c',m:'#9a9fa6',md:'#70767e',lam:1,h:'#5a5a6a',hl:'rnd',hr:'#a87c44',w:'sword',sh:'maru',sc:'#a8352c',s2:'#e8c458',cp:'#2a4a86'},
+ karw:{c:'#8a4a3a',m:'#8a4a3a',md:'#6a3428',h:'#5a5a6a',hl:'bare',hr:'#b08a50',hs:'bowl',w:'bare'},pipr:{c:'#6a3a6a',m:'#6a3a6a',md:'#5c305c',h:'#4a4452',hl:'bare',hr:'#7a5a3a',hs:'bowl',be:1,w:'bare',cp:'#8a2a2a',kr:0},
+ carr:{c:'#3f7a4a',m:'#3f7a4a',md:'#36693f',h:'#5a5648',hl:'bare',hr:'#8a5a30',hs:'bowl',w:'bare',cp:'#6a4a2a'},
+ ber:{c:'#4a5a6a',m:'#8f959c',md:'#686e76',lam:1,h:'#5a5248',hl:'bare',hr:'#a8a29a',hs:'bowl',be:2,w:'bare',cp:'#6a4a3a'},berk:{c:'#4a5a6a',m:'#8f959c',md:'#686e76',lam:1,hl:'rnd',hr:'#a8a29a',be:2,w:'spear',sh:'maru',sc:'#4a6a8a',s2:'#e8dcb8',cp:'#6a4a3a'},
+ fr1:{c:'#7a4a3a',m:'#8f959c',md:'#686e76',lam:1,hl:'rnd',w:'spear',sh:'maru',sc:'#a8352c',s2:'#e8dcb8'},fr2:{c:'#4a5a7a',m:'#8a7a5a',md:'#66583e',lam:1,hl:'rnd',w:'spear',sh:'maru',sc:'#c8a040',s2:'#7a2a22'},fr3:{c:'#5a6a4a',m:'#8f959c',md:'#686e76',lam:1,hl:'rnd',w:'spear',sh:'maru',sc:'#4a6a8a',s2:'#e8dcb8'},
+ fs1:{c:'#8a4a34',m:'#8a4a34',md:'#6a3626',h:'#6a5a44',hl:'rnd',w:'spear',sh:'maru',sc:'#a8352c',s2:'#e8dcb8'},fs2:{c:'#6a6a4a',m:'#6a6a4a',md:'#505038',h:'#5a4a3a',hl:'rnd',w:'spear',sh:'maru',sc:'#d8c08a',s2:'#7a2a22'},fs0:{c:'#7a5a44',m:'#7a5a44',md:'#5e4432',h:'#5a4a3a',hl:'bare',hr:'#7a5230',hs:'bowl',w:'bare'},
+ gm1:{c:'#4a7a50',m:'#8f959c',md:'#686e76',lam:1,hl:'rnd',w:'spear',sh:'maru',sc:'#3f7a4a',s2:'#e8dcb8'},gm2:{c:'#6a5a3a',m:'#4f7a52',md:'#3a5c3c',hl:'rnd',w:'spear',sh:'maru',sc:'#d8c890',s2:'#3f7a4a'},
+ hunk:{c:'#c89a2a',m:'#8a8478',md:'#665f54',lam:1,h:'#6a4a3a',hl:'rnd',hr:'#3a2a1e',be:2,w:'sword',sh:'maru',sc:'#c89a2a',s2:'#6a2a4a',cp:'#6a2a4a'},hunr:{c:'#c89a2a',m:'#c89a2a',md:'#b48822',h:'#6a4a3a',hl:'bare',hr:'#3a2a1e',hs:'bob',be:2,w:'bare',cp:'#6a2a4a'},
+ taik:{c:'#6a2a4a',m:'#8a8478',md:'#665f54',lam:1,hl:'rnd',hr:'#5a3a22',be:2,w:'spear',sh:'maru',sc:'#6a2a4a',s2:'#e8c458',cp:'#8a6a1e'},
+ aq1:{c:'#b88a34',m:'#b88a34',md:'#8a6622',h:'#6a5a44',hl:'rnd',ic:'#8a6a48',w:'spear',sh:'maru',sc:'#c89a2a',s2:'#6a2a4a'},aq2:{c:'#8a6a4a',m:'#8a6a4a',md:'#6a4e34',h:'#5a4a3a',hl:'rnd',ic:'#7a5c40',w:'spear',sh:'maru',sc:'#6a2a4a',s2:'#e8dcb8'},aq3:{c:'#a87a2e',m:'#8a8478',md:'#665f54',lam:1,hl:'rnd',w:'spear',sh:'maru',sc:'#c89a2a',s2:'#e8dcb8'},
+ vas:{c:'#7a4a8a',m:'#7a4a8a',md:'#5c3668',h:'#4a3a2e',hl:'bare',hr:'#2a1c14',hs:'bob',w:'spear',sh:'maru',sc:'#e8dcc0',s2:'#7a4a8a'},vasf:{c:'#6a4a7a',m:'#6a4a7a',md:'#50365c',h:'#4a3a2e',hl:'bare',hr:'#2a1c14',hs:'bob',w:'spear'}
+NB
+ pip:{c:'#6a3a6a',f:'#e8c878',hr:'#7a5a3a',hat:'cor',hs:'bowl',be:1},mer:{c:'#8a8468',f:'#d8c49a',hr:'#b8925a',hs:'long',be:1},pipd:{c:'#6a3a6a',f:'#e8c878',hr:'#a89c8c',hs:'bowl',be:1},karn:{c:'#a8352c',f:'#e8c878',hr:'#a87c44',hat:'cor',hs:'bowl'},carn:{c:'#3f7a4a',f:'#e8c878',hr:'#8a5a30',hat:'cor',hs:'bowl'},
+ lup:{c:'#5a3a7a',f:'#d8c49a',hr:'#4a3a30',hat:'cor',hs:'bob',be:2,sk:'#d8a67e'}
+ON
+ ber2:{c:'#3a6a7a',c2:'#2c5260',hr:'#a87c44',zu:'#f0e8d8'},hut:{c:'#8a5a3a',c2:'#6a4430',zu:'#e8dcc4'}
+HT
+ karc:{ko:2,c:'#a8352c',h:'#6a5a4a',hr:'#b88c4e'},carc:{ko:1,c:'#3f7a4a',h:'#6a5a4a',hr:'#9a6836'},cart:{ko:3,c:'#3f7a4a',h:'#6a5a4a',hr:'#8a5a30'},
+ kaf:{c:'#a8352c',h:'#d8ccb0',hr:'#a87c44',f:'#e8c458',cp:'#2a4a86',ge:1},caf:{c:'#3f7a4a',h:'#d8ccb0',hr:'#8a5a30',f:'#e8c458',cp:'#6a4a2a',ge:1},nf1:{c:'#4a5a7a',h:'#c8bca0',hr:'#7a5a3a',f:'#d8b86a',cp:'#5a3a2a',be:1,ge:1},nf2:{c:'#7a6a3a',h:'#b8ac90',hr:'#c09050',f:'#8a2a2a',cp:'#3a4a3a',ge:1},nf3:{c:'#8a4a4a',h:'#c8bca0',hr:'#4a3426',f:'#d8b86a',be:1,ge:1},
+ rys:{c:'#6a6240',h:'#4a4030',hr:'#c8c2b4',be:1,hood:'#5a5236'},hub0:{c:'#c89a2a',h:'#8a7a5a',hr:'#3a2a1e',f:'#6a2a4a',cp:'#6a2a4a',be:1,ge:1},ros:{c:'#8a7a5a',h:'#5a4a3a',hr:'#7a5a3a',be:1}
