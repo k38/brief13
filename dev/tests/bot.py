@@ -23,7 +23,7 @@ async def main():
     await pg.evaluate("localStorage.setItem('karl_v1',JSON.stringify({clear:{},best:{},seen:{ev:{},pp:{},intro:1}}))")
     await pg.reload();await pg.wait_for_timeout(2500);await pg.add_style_tag(content='#dbgB{display:none!important}')
     await pg.click('#bB');await pg.wait_for_timeout(300);await pg.click(f'#card button[data-v=b{CI}]')
-    CAPT={'2':"{c:'I',ids:['o1','o2','s1','s2','be']}"}.get(CI)
+    CAPT={'2':"{c:'I',ids:['o1','o2','s1','s2','be']}",'3':"{c:'I',ids:['eg','m1','m2','m3']}"}.get(CI)
     if CAPT and MODE=='attack': await pg.evaluate('()=>{window.__capt='+CAPT+'}')
     lt=None;btn=lambda a:pg.evaluate(f"()=>document.querySelector('#panel button[data-a={a}]').click()")
     async def shot(f): await pg.evaluate('()=>{window.__nodraw=0}');await pg.wait_for_timeout(700);await pg.screenshot(path=f);await pg.evaluate('()=>{window.__nodraw=1}')

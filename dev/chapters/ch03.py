@@ -1,0 +1,27 @@
+# 第3章を足す。ch01.py → ch02.py のあとに動かす
+import os
+H=os.path.dirname(os.path.abspath(__file__));os.chdir(os.path.join(H,'..'))
+exec(open('chapters/lib.py',encoding='utf-8').read())
+C='chapters/c03/';rd=lambda n:open(C+n,encoding='utf-8').read().rstrip('\n')
+exec(rd('data.py'))
+people(PEOPLE);chart(CHART);events(EVENTS);yomi(YOMI);kn(KN);ht(HT);por(POR,NAMES)
+rep("wilp:{c:'#e4dcc6'",SP+",wilp:{c:'#e4dcc6'")
+rep("+furaF('#3a6a5a','#7a5a2a','#d8b45c')+kamiS('#4a3a2a','bob')","+furaF('#3a6a5a','#7a5a2a','#f0c84a')+kamiS('#4a3a2a','bob')")
+rep("const GUNC={","const GUNC={l:[['#8a8a84','#c8b070','#6a7a70'],['#3a6a5a','#e0d0a0','#8a6a2a'],'#a8aeb4','round'],")
+rep("'yome','oi','hil'],P=","'yome','oi','hil','tio','kin'],P=")
+rep("\n for(const n of ['haha','yome','oi','hil'])ori(","\n"+rd('yak3.js')+"\n for(const n of ['haha','yome','oi','hil','tio','kin'])ori(")
+rep("const cams={haha:[","const cams={tio:[0,.9,-.6,.1,.9,5.8],kin:[0,.88,-.6,.15,.95,5.7],haha:[")
+scene(rd('scenes.js'),"roma:scRom,gene:scGen,touge:scTouge,kabe:scKabe,pavi:scPavi")
+# 旗 lo：ランゴバルド（クリーム色に緑の帯。もようは想像）
+rep("|ka|cm|pi|hu)$/","|ka|cm|pi|hu|lo)$/")
+rep(" else if(k==='cm'){p("," else if(k==='lo'){p(w,h,'#e8dcb0',w/2,y);tail('#e8dcb0');p(w,.11,'#3a6a5a',w/2,y,0,.013);}\n else if(k==='cm'){p(")
+rep(" else if(k==='cm'){const B"," else if(k==='lo'){const B=o('#e8dcb0');f('#3a6a5a',0,96,B,64);}\n else if(k==='cm'){const B")
+rep("if(kind==='zen'){","if(kind==='ita'){poly(POLY.fr,RD);poly(POLY.ak,RD);poly(POLY.la,GR);poly(POLY.pa,YE);}if(kind==='zen'){")
+rep("zen:overlayTex('zen')}","zen:overlayTex('zen'),ita:overlayTex('ita')}")
+mapv(MAPR,LAB,CAM,'',TEXV)
+story(rd('story.js'));battle(rd('battle.js'),BATTLE,LOSE)
+rep("つぎの章：アルプスの門（準備中）'}","つぎの章：アルプスの門'},\n"+CH)
+# 戦い：敵のターンのはじめに呼ぶ onEnemy、のぼれる部隊の札
+rep("await banner('敵のターン','e');\n","await banner('敵のターン','e');if(BD.onEnemy)await BD.onEnemy();\n")
+rep("const tags=[];","const tags=[];if(u.climb&&BD&&BD.onEnemy)tags.push('山道をのぼれる');")
+save();print(len(s))

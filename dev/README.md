@@ -4,7 +4,7 @@
 
 ## このゲームでの作り方
 - **`src.html` は、じかに書きかえない。** `chapters/base.html`（しくみと部品）と `chapters/c01/`（序章と第1章の中身）を直し、`python3 chapters/ch01.py` → `python3 build.py` → `node --check /tmp/g.js`。毎回、作り直す。
-- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py`（章がふえたら、続けて順に）。次の章は `ch03.py`・`c03/` を、`ch02.py`・`c02/` を手本に作る（道具は `chapters/lib.py`）。
+- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py`（章がふえたら、続けて順に）。次の章は `ch04.py`・`c04/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief13 に push される）。保存の名前は `karl_v1`、デバッグは `?debug=1`（`karl_debug`）。
 - 地図：経度 -7〜24・緯度 39.5〜58（`geo/ext2.js`）。1度 `MK=3.2`、東西のちぢみ `CF=.66`。変化は eu/rom/fra/alp/muk/tik/wake/aki/mon/ang/hun/kaw/gas/owa。
 - 地図の写真は、カメラが動き終わるまで待つ：`WAIT=9000 python3 tests/utusu.py map,gas`。
@@ -17,6 +17,9 @@
 - 第2章の部品：`doruiM` 丸太でおさえた土の壁、`kusaya` ザクセンの家、`hasiraM` イルミンスール（想像）、`maru1` 丸太1本。女の人の立ち絵は `onnaP`。しずんだ顔のカールは `karl_s`。
 - **イルミンスールを、左右に枝のひらいた形の印で描かない**（後の時代の想像で、いまは極右の団体が使うことがある）。
 - 第2章の戦い `eres`：`logPlan` が次に丸太の落ちる列を決めて赤くし、`logRoll` が次のターンのはじめに落とす（最初に当たった部隊に8）。岩 `K` で止まる。ザクセンの兵がいる列には落とさない。台 `A` の「丸太を落とす兵」を退けると止まる。`ono:1` の兵だけが、さく `X` を切れる（`umeW`）。`te:{…}` で、マスの高さを戦いごとに変えられる。`onRout(u)` は部隊が退いた時の合図。攻めると5ターン・評価A、何もしないと敗北。
+
+- 第3章の場面（`c03/scenes.js`）：`roma` `gene` `touge` `kabe`(base/yoru/nige/tuno) `pavi`、`yak`(tio/kin は `c03/yak3.js`)。地図 had/pet/two/sus/pav、色分け `ita`。部品：`kabeS` 石の壁、`kabeMon(高さ,1で開く)` 門、`oyumi` いしゆみ、`tategoto` 琴、`gake` 谷の両がわの斜面。旗 `lo`、軍勢 `gun(…,'l')` ＝ランゴバルド。
+- 第3章の戦い `susa`：`onEnemy`（敵のターンのはじめに呼ばれる）で、壁の前（y=4〜6・x≦5）に味方が2部隊以上いるかを数え、王のまわりの兵（`rs:1`）が壁を見るか、山道の出口をふさぐかを決める。`climb:1` の部隊だけが `v`（けわしい山道）を通れる。攻めると7ターン・評価A、何もしないと敗北。
 
 ## 12/29 の直し（km さんの指摘）
 - **馬に乗る人**：立ち姿を馬に重ねない。聖職者と子どもも `soldier('種類:ride')`（すそが両がわにたれ、足が見える）。場面では `noruK`。たづなは、馬の口から手の位置まで計算して引く（`pon`）。
