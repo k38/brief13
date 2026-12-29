@@ -1,0 +1,15 @@
+# 第9章を足す。ch01.py 〜 ch08.py のあとに動かす。顔は kaodata.js にある
+import os
+H=os.path.dirname(os.path.abspath(__file__));os.chdir(os.path.join(H,'..'))
+exec(open('chapters/lib.py',encoding='utf-8').read())
+C='chapters/c09/';rd=lambda n:open(C+n,encoding='utf-8').read().rstrip('\n')
+exec(rd('data.py'))
+people(PEOPLE);chart(CHART);events(EVENTS);yomi(YOMI);kn(KN);ht(HT);bef("};/*NAMES*/",","+NAMES)
+rep("'yoru8','fas','alk8'],P=","'yoru8','fas','alk8','wid'],P=")
+rep("\n for(const n of ['haha','yome','oi','hil','tio','kin','lui','rusu','shi8','yoru8','fas'])ori(","\n"+rd('yak9.js')+"\n for(const n of ['haha','yome','oi','hil','tio','kin','lui','rusu','shi8','yoru8','fas','wid'])ori(")
+rep("const cams={shi8:[","const cams={wid:[0,.88,-.6,.05,1.0,5.7],shi8:[")
+scene(rd('scenes.js'),"miz:scMiz,era:scEra,bar:scBar,att:scAtt,sen:scSen")
+mapv(MAPR,LAB,CAM)
+story(rd('story.js'));works(rd('work.js'))
+rep("つぎの章：ヴィドゥキント（準備中）'}","つぎの章：ヴィドゥキント'},\n"+CH)
+save();print(len(s))
