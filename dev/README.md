@@ -23,7 +23,7 @@
 - 第4章（戦いなし、`ch04.py`・`c04/`）：場面 `jin`(aki/fuyu/haru/natu/kazo/yoi) `vero` `romo`(base/aruku) `petro`(base/ue) `aku`、`roma:chika` は `c03/scenes.js` に足した。地図 pvm/ver/rom4/lom、色分け `hut`（二つの国の王）。部品：`akumon` 開いた門と町、`jinkoya`、`jujika`、`syuro`、`seibako` 墓、`paviM` パヴィアの城壁。
 - 第4章の作業 `kakoA/kakoF/kakoH`（`c04/work.js`）：秋・冬・春に、4つの中から2つえらぶ。食べ物・兵の元気・町の囲みの数字は `KKS` の `d`（えらんだとき）と `loss`（季節のおわり）。どれかが0になると、その季節をやり直し。0に近いまま次へ行っても、はじめは3にもどす（行きどまりをなくすため）。えらんだ物は `SC.jin.api.on` に入り、陣の景色に残る。`jujika4` は馬をおりる場面。`tests/story.py 4 pre` は、はじめの秋をわざと失敗する。
 - 第5章（`ch05.py`・`c05/`）：場面 `fri` `wes`(base/hasi/ato/hes/si) `lid` `pad`(base/syu/sup) `kita`。地図 fri/bru/oke/fru/esp。部品：`yakeie` 焼けた家、`funaB` 舟の橋、`kusataba` 草のたば、`neru` ねむる人。
-- 第5章の戦い `wese`：`dai:1` の「大工の兵」が、となりの `X`（深い川）を `g`（舟の橋）にする（`ume` のしくみ）。`rs:1` の岸の隊は、`onEnemy` で、浅瀬に2部隊以上なら浅瀬の前、そうでなければ橋の前へ動く。`td:{r:-3}` で、マスの守りを戦いごとに変えられる。土手の上 `I` に3部隊で勝ち。攻めると4〜8ターン。何もしないと、13ターンめから敵が川をわたって来る。
+- 第5章の戦い `wese`：`dai:1` の「大工の兵」が、となりの `X`（深い川）を `g`（舟の橋）にする（`ume` のしくみ）。`rs:1` の岸の隊は、`onEnemy` で、浅瀬に2部隊以上なら浅瀬の前、そうでなければ橋の前へ動く。`td:{r:-3}` で、マスの守りを戦いごとに変えられる。土手の上 `I` に3部隊で勝ち。攻めると4〜8ターン。何もしないと、10ターンめから敵が川をわたって来て、負ける。
 
 ## 顔の描き分け（km さん 12/29「同じような顔がくり返し出ると、間違い探しのように混乱する」）
 - `chapters/kaolib.js`（部品）と `chapters/kaodata.js`（ひとりずつ）。`python3 chapters/kao.py` を、**全部の章のあと、build.py の前**に動かす。各章の `POR` の古い絵は、ここで置きかわる。
