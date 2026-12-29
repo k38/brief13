@@ -311,7 +311,7 @@ function poleM(g,x,y,z,k,rx=0,rz=0){const q=new THREE.Group();if(k==='lance')q.u
  q.position.set(x,y,z);q.rotation.set(rx,0,rz);g.add(q);return q;}
 const EY=(g,y=.483,z=-.066,c='#1c1410')=>{bx(g,.08,.064,.02,'#e8be98',0,y-.026,z+.0125);bx(g,.012,.009,.006,c,-.022,y,z);bx(g,.012,.009,.006,c,.022,y,z);};
 /* かみ：bowl=おわん形, long=肩まで, bob=あごまで */
-function kamiM(g,c,s='bowl',y=.478){sp(g,.069,c,0,y+.017,.01,1.02,.92,1);bx(g,.112,.034,.02,c,0,y+.04,-.047);if(s!=='bowl'){const h=s==='long'?.12:.07;for(const x of [-1,1])bx(g,.022,h,.08,c,x*.062,y-h*.35,.01);bx(g,.12,h+.02,.026,c,0,y-h*.4,.062);}}
+function kamiM(g,c,s='bowl',y=.478){sp(g,.069,c,0,y+.017,.01,1.02,.92,1);for(const t of [-.62,0,.62])bx(g,.044,.034,.02,c,Math.sin(t)*.058,y+.038,.007-Math.cos(t)*.06,.12,-t);if(s!=='bowl'){const h=s==='long'?.12:.07;for(const x of [-1,1])bx(g,.022,h,.08,c,x*.062,y-h*.35,.01);bx(g,.12,h+.02,.026,c,0,y-h*.4,.062);}}
 /* 盾：kite=たこ形（ノルマン・ビザンツ） round=丸。k=形 c=地の色 c2=もよう p=もよう（x ななめ十字 / c 十字 / w 波 / h 半分） */
 const kiteG=s=>geo('kite'+s,()=>{const h=new THREE.Shape();h.moveTo(0,-.27*s);h.quadraticCurveTo(-.1*s,-.06*s,-.105*s,.08*s);h.quadraticCurveTo(-.1*s,.19*s,0,.2*s);h.quadraticCurveTo(.1*s,.19*s,.105*s,.08*s);h.quadraticCurveTo(.1*s,-.06*s,0,-.27*s);return new THREE.ShapeGeometry(h,5);});
 function shieldM(g,x,y,z,ry,k,c,c2,p,rx=0){const q=new THREE.Group();q.userData.rg=.86;const D={side:THREE.DoubleSide};
@@ -377,7 +377,7 @@ function onna(o){const g=new THREE.Group(),c=o.c||'#7a5a8a';cy(g,.09,.165,.28,c,
 function hito(o){const g=new THREE.Group(),c=o.c||'#7a8a6a',h=o.h||'#5a5a4a';for(const s of [-1,1]){bx(g,.056,.17,.062,h,s*.043,.12,0);bx(g,.05,.03,.09,'#3a2a1e',s*.043,.018,-.012);}cy(g,.09,.122,.1,c,0,.235,0,0,0,0,8);bx(g,.16,.13,.12,c,0,.345,0);bx(g,.17,.022,.13,'#4a2f1c',0,.277,0);for(const s of [-1,1])udeM(g,[s*.085,.393,0],[s*.13,.33,.004],[s*.13,.268,-.082],{w:.047,c,sh:.035,hr:.025});sp(g,.064,SKIN,0,.468,0);EY(g,.47,-.063);if(o.be)bx(g,.07,.045,.02,o.hr||'#6a4a2a',0,.43,-.048);
  kamiM(g,o.hr||'#6a4a2a','bowl',.468);if(o.hat){cy(g,.13,.135,.012,'#d8b868',0,.505,0,0,0,0,10);sp(g,.068,'#d8b868',0,.51,0,1,.75,1);}else if(o.hood){sp(g,.074,o.hood,0,.48,.014,1.02,1,1);cy(g,.07,.105,.05,o.hood,0,.415,.008,0,0,0,8);bx(g,.1,.06,.02,SKIN,0,.468,-.055);EY(g,.473,-.068);}return g;}
 /* 神父・司教 */
-function sinpu(o){const g=new THREE.Group(),c=o.c||'#2e2a2c';cy(g,.095,.16,.28,c,0,.14,0,0,0,0,10);cy(g,.08,.1,.16,c,0,.35,0,0,0,0,9);if(o.st)for(const s of [-1,1])bx(g,.03,.3,.01,o.st,s*.035,.26,-.115,.16);for(const s of [-1,1])udeM(g,[s*.07,.402,0],[s*.13,.325,-.02],[s*.02,.292,-.128],{w:.056,fw:1.05,c,sh:.04,hr:.024});bx(g,.012,.05,.008,'#d9b04a',0,.36,-.09);bx(g,.03,.011,.008,'#d9b04a',0,.368,-.09);sp(g,.064,SKIN,0,.468,0);EY(g,.47,-.063);
+function sinpu(o,ride){const g=new THREE.Group(),c=o.c||'#2e2a2c';if(ride){const d=iroM(c,-.07);cy(g,.098,.128,.08,c,0,.24,.005,0,0,0,10);for(const s of [-1,1]){bx(g,.075,.15,.1,c,s*.098,.165,-.045,-.75,0,s*.14);bx(g,.03,.2,.2,d,s*.112,.12,.03,0,0,s*.1);bx(g,.062,.13,.085,c,s*.12,.06,-.075,.12);bx(g,.046,.03,.1,'#3a281c',s*.12,-.02,-.1);}}else cy(g,.095,.16,.28,c,0,.14,0,0,0,0,10);cy(g,.08,.1,.16,c,0,.35,0,0,0,0,9);if(o.st)for(const s of [-1,1])bx(g,.03,ride?.15:.3,.01,o.st,s*.035,ride?.335:.26,ride?-.098:-.115,ride?.1:.16);for(const s of [-1,1])udeM(g,[s*.07,.402,0],[s*.13,.325,-.02],ride?[s*.05,.3,-.165]:[s*.02,.292,-.128],{w:.056,fw:1.05,c,sh:.04,hr:.024});bx(g,.012,.05,.008,'#d9b04a',0,.36,-.09);bx(g,.03,.011,.008,'#d9b04a',0,.368,-.09);sp(g,.064,SKIN,0,.468,0);EY(g,.47,-.063);
  if(o.mi){bx(g,.12,.1,.07,'#f4efe2',0,.56,0);const t=mesh(cone(.075,.09,4),M('#f4efe2'),0,.65,0);t.rotation.y=Math.PI/4;t.scale.z=.6;g.add(t);bx(g,.02,.13,.074,'#d9b04a',0,.575,0);}else{cy(g,.069,.071,.035,o.hr||'#5a4636',0,.485,.004,0,0,0,10);}return g;}
 /* 名前つきの人物と兵の種類 */
 const KN={
@@ -505,13 +505,13 @@ function hosoBake(g,k,p){const oj=/^oj/.test(p||'')?+p.slice(2):0,n=!!NB[k];cons
 /* soldier('種類', 材料, 駒) ：種類のうしろに :ride（馬に乗る） :draw（弓を引く） :sit（すわる） :oj30（腰から30度のおじぎ。体ごと rotation.x で倒さない）
    場面では約6頭身。戦闘の駒（材料つき）と 駒=1 は約4頭身。bo（小さいボエモン）は子どもなので4頭身のまま */
 /* 子ども：大人をちぢめるのではなく、頭が大きく、手足が短く、肩のせまい体にする（km さん 12/29）。ko:1=2〜3歳（約3.2頭身） 2=7歳ごろ（約4） 3=12歳ごろ（約4.8）。高さは大人と同じ .61 で作り、場面の大きさで背の高さを決める */
-function kodomo(o){const n=o.ko,H=.61,hh=H/[0,3.2,4.0,4.8][n],R0=hh*.47,ny=H-hh-.002,hy=ny+R0*.98,le=H*[0,.28,.37,.42][n],sw=[0,.07,.069,.071][n],SK='#f2c9a4',c=o.c,h=o.h,cd=iroM(c,-.05),g=new THREE.Group(),mo=o.hr;
- for(const s of [-1,1]){const x=s*[0,.036,.035,.035][n];cy(g,.029,.024,le,h,x,le/2+.012,0,0,0,0,7);bx(g,.046,.032,.078,'#4a3626',x,.016,-.014);}
+function kodomo(o,ride){const n=o.ko,H=.61,hh=H/[0,3.2,4.0,4.8][n],R0=hh*.47,ny=H-hh-.002,hy=ny+R0*.98,le=H*[0,.28,.37,.42][n],sw=[0,.07,.069,.071][n],SK='#f2c9a4',c=o.c,h=o.h,cd=iroM(c,-.05),g=new THREE.Group(),mo=o.hr;
+ for(const s of [-1,1]){const x=s*[0,.036,.035,.035][n];if(ride){bx(g,.05,.1,.06,h,s*.085,le-.05,-.045,-.8,0,s*.15);bx(g,.04,.1,.045,h,s*.1,le-.125,-.075,.15);bx(g,.04,.028,.074,'#4a3626',s*.1,le-.18,-.09);continue;}cy(g,.029,.024,le,h,x,le/2+.012,0,0,0,0,7);bx(g,.046,.032,.078,'#4a3626',x,.016,-.014);}
  const by=le-.03,th=ny-by-.008;cy(g,sw*.98,sw*[0,1.42,1.36,1.3][n],th*.52,cd,0,by+th*.26,0,0,0,0,9);cy(g,sw*.74,sw*1.02,th*.52,c,0,by+th*.74,0,0,0,0,9);cy(g,sw*1.04,sw*1.06,.014,'#5a3a22',0,by+th*.5,0,0,0,0,9);cy(g,sw*.5,sw*.56,.014,'#e8dcbc',0,ny-.006,0,0,0,0,8);
  for(const s of [-1,1]){const y=by+th*.88,L=th*[0,.62,.7,.76][n];udeM(g,[s*sw*.78,y,0],[s*sw*1.42,y-L*.5,.002],[s*sw*1.36,y-L*.95,-.036],{w:[0,.037,.036,.036][n],c,sh:.026,hr:.019});}
  cy(g,.026,.028,.03,SK,0,ny,0,0,0,0,7);/* 顔は、たての面で作る（丸い玉だと、下半分がかげになって、ひげに見える） */cy(g,R0*.97,R0*.9,R0*1.06,SK,0,hy-R0*.14,0,0,Math.PI/8,0,8);cy(g,R0*.9,R0*.6,R0*.24,SK,0,hy-R0*.79,0,0,Math.PI/8,0,8);for(const s of [-1,1]){sp(g,R0*.18,SK,s*R0*.98,hy-R0*.14,.004,.6,1,1);bx(g,R0*.15,R0*.27,.004,'#2a1c16',s*R0*.25,hy-R0*.2,-R0*.875);bx(g,R0*.055,R0*.07,.003,'#fdfaf2',s*R0*.25+R0*.03,hy-R0*.13,-R0*.9);bx(g,R0*.18,R0*.11,.003,'#efa98c',s*R0*.46,hy-R0*.46,-R0*.785,0,-s*.785,0);}bx(g,R0*.16,R0*.045,.003,'#b8705a',0,hy-R0*.52,-R0*.85);
  /* まるい髪。前がみは額にそわせ、横は耳の上まで */sp(g,R0*1.07,mo,0,hy+R0*.14,R0*.1,1.01,.97,1);for(let i=0;i<5;i++){const t=(i-2)*.36;bx(g,R0*.37,R0*[.34,.4,.36,.42,.34][i],R0*.1,i%2?iroM(mo,.035):mo,Math.sin(t)*R0*.97,hy+R0*.42,-Math.cos(t)*R0*.97+R0*.06,.32,t*-1,0);}for(const s of [-1,1])bx(g,R0*.1,R0*.62,R0*.62,mo,s*R0*.98,hy+R0*.24,R0*.12);return g;}
-function soldier(kind,mt,koma){const [k,p]=kind.split(':');if(HT_[k]&&HT_[k].ko)return baked('ko_'+k,()=>kodomo(HT_[k]),mt);const make=()=>KN[k]?kusari(KN[k],p):AR[k]?yumihei(AR[k],p):k==='gen'?crossM({}):NB[k]?noble(NB[k],p==='sit'):ON[k]?onna(ON[k]):SP_[k]?sinpu(SP_[k]):hito(HT_[k]||HT_.h1);
+function soldier(kind,mt,koma){const [k,p]=kind.split(':');if(HT_[k]&&HT_[k].ko)return baked('ko_'+kind,()=>kodomo(HT_[k],p==='ride'),mt);const make=()=>KN[k]?kusari(KN[k],p):AR[k]?yumihei(AR[k],p):k==='gen'?crossM({}):NB[k]?noble(NB[k],p==='sit'):ON[k]?onna(ON[k]):SP_[k]?sinpu(SP_[k],p==='ride'):hito(HT_[k]||HT_.h1);
  return mt||koma||k==='bo'?baked('p_'+kind,make,mt):baked('h_'+kind,()=>hosoBake(make(),k,p));}
 
 /* ---------- 馬（-z が正面）：足は別の部品で、走ると動く ---------- */
@@ -2018,7 +2018,7 @@ let U=[],F={},S={phase:'x',mode:'idle'},lastPoke=Date.now();
 const unitAt=(x,y)=>U.find(u=>!u.gone&&u.x===x&&u.y===y);
 const hidE=o=>!!(o&&o.lurk&&!o.seen&&!o.gone);
 const foes=u=>{const l=U.filter(o=>!o.gone&&o.side!==u.side&&!(u.side==='e'&&hidCliff(o))&&!(u.side==='r'&&hidE(o))&&!(u.side==='r'&&u.mac&&BD&&BD.shy===o.id));if(u.chase&&BD&&BD.feintW&&F.feinted&&F.turn<=(BD.chaseT||4)){const o=l.filter(BD.feintW);if(o.length)return o;}return l;};/* 追いかける敵は、はじめのうちはおとりだけをねらう */
-function spotL(){if(!BD||!BD.lurk)return;for(const e of U)if(hidE(e)&&U.some(r=>r.side==='r'&&!r.gone&&Math.abs(r.x-e.x)+Math.abs(r.y-e.y)<=(r.scout?3:2))){e.seen=true;pop(e,'見つけた！','s');if(S.phase==='p'&&S.sel)S.noUndo=true;}}
+function spotL(){if(!BD||!BD.lurk)return;for(const e of U)if(hidE(e)&&U.some(r=>r.side==='r'&&!r.gone&&r!==S.sel&&Math.abs(r.x-e.x)+Math.abs(r.y-e.y)<=(r.scout?3:2))){e.seen=true;pop(e,'見つけた！','s');if(e.obj){const o=e.obj,k0=o.scale.x;tween(.35,k=>o.scale.setScalar(k0*(.3+.7*ease(k))));}}}
 const alive=g=>U.filter(u=>!u.gone&&u.kind===g);
 let BT=null;
 let STK={},TILES=[];
@@ -2114,10 +2114,10 @@ function reach(u,mov=u.mov){
  while(q.length){
   q.sort((a,b)=>dist.get(key(...a))-dist.get(key(...b)));
   const [x,y]=q.shift(),c0=dist.get(key(x,y));
-  for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy;if(!inb(nx,ny))continue;const o=unitAt(nx,ny);if(o&&o.side!==u.side)continue;
+  for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy;if(!inb(nx,ny))continue;const o=unitAt(nx,ny);if(o&&o.side!==u.side&&!(u.side==='r'&&hidE(o)))continue;
    const c=c0+tcost(u,nx,ny),k=key(nx,ny);if(c>mov||(dist.has(k)&&dist.get(k)<=c))continue;dist.set(k,c);prev.set(k,key(x,y));if(!zoc(u,nx,ny))q.push([nx,ny]);}
  }
- for(const k of [...dist.keys()]){const o=unitAt(...unkey(k));if(o&&o!==u)dist.delete(k);}
+ for(const k of [...dist.keys()]){const o=unitAt(...unkey(k));if(o&&o!==u&&!(u.side==='r'&&hidE(o)))dist.delete(k);}
  dist.prev=prev;return dist;
 }
 const LDR=a=>U.filter(u=>!u.gone&&u.mode!=='sleep'&&u!==a&&u.side===a.side&&u.ld);
@@ -2243,6 +2243,7 @@ async function moveU(u,x,y,R){
  if(u.x===x&&u.y===y)return;
  R=R||reach(u,99);let path=[];let k=key(x,y);
  if(R.prev&&R.prev.has(k)){while(k&&k!==key(u.x,u.y)){path.unshift(unkey(k));k=R.prev.get(k);}}else path=[[x,y]];
+ if(u.side==='r'){const i=path.findIndex(([a,b])=>hidE(unitAt(a,b)));if(i>=0){path=path.slice(0,i);while(path.length&&unitAt(...path[path.length-1]))path.pop();[x,y]=path.length?path[path.length-1]:[u.x,u.y];pop(u,'先へ進めない…','s');if(!path.length)return;}}
  let cx=u.x,cy=u.y;
  for(const [nx,ny] of path){faceTo(u,nx,ny);const s=wp(cx,cy),e=wp(nx,ny);await tween(path.length>1?.13:.3,k=>{u.obj.position.lerpVectors(s,e,k);u.obj.position.y+=Math.sin(Math.PI*k)*.08;});cx=nx;cy=ny;}
  u.x=x;u.y=y;u.obj.position.copy(wp(x,y));u.obj.rotation.y=defFace(u);
