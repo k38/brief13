@@ -21,6 +21,10 @@ async def main():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
+          if CI=='11' and await pg.locator('#wk .opt').count():
+            o=await pg.evaluate("()=>[...document.querySelectorAll('#wk .opt')].map(e=>e.dataset.v)");await pg.screenshot(path=f'/tmp/st_11_n{k:02d}.png');v=o[2] if o[0]=='naze' else (getattr(sys,'q11',None) or list('hhkckhhh')).__getitem__(0);
+            if o[0]!='naze': sys.q11=(getattr(sys,'q11',None) or list('hhkckhhh'))[1:]
+            await J(f"#wk .opt[data-v={v}]");await pg.wait_for_timeout(400);await pg.screenshot(path=f'/tmp/st_11_m{k:02d}.png');continue
           if CI=='10' and await pg.locator('#wk .opt').count():
             await pg.screenshot(path=f'/tmp/st_10_n{k:02d}.png');K4+=1;await J(f"#wk .opt[data-v={'to'[K4%2]}]");await pg.wait_for_timeout(600);continue
           if CI=='9' and await pg.locator('#wk .opt').count():
