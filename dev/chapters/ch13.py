@@ -1,0 +1,20 @@
+# 第13章を足す。ch01.py 〜 ch12.py のあとに動かす。顔は kaodata.js にある
+import os
+H=os.path.dirname(os.path.abspath(__file__));os.chdir(os.path.join(H,'..'))
+exec(open('chapters/lib.py',encoding='utf-8').read())
+C='chapters/c13/';rd=lambda n:open(C+n,encoding='utf-8').read().rstrip('\n')
+exec(rd('data.py'))
+people(PEOPLE);chart(CHART);events(EVENTS);yomi(YOMI);ht(HT);nb(NB);bef("};/*NAMES*/",","+NAMES)
+rep("wilp:{c:'#e4dcc6'",SP+",wilp:{c:'#e4dcc6'")
+rep("'sb11','oki12'],P=","'sb11','oki12','ro13'],P=")
+rep("\n for(const n of ['haha','yome','oi','hil','tio','kin','lui','rusu','shi8','yoru8','fas','wid','sai','ut11','sb11','oki12'])ori(","\n"+rd('yak13.js')+"\n for(const n of ['haha','yome','oi','hil','tio','kin','lui','rusu','shi8','yoru8','fas','wid','sai','ut11','sb11','oki12','ro13'])ori(")
+rep("const cams={oki12:[","const cams={ro13:[0,.88,-.6,.05,1.0,5.8],oki12:[")
+# 第4章の石段に、教皇レオがむかえる場面（800年）を足す
+rep("P=PH(g,['all','base','ue']),k=KIT(g,P),q=P.all;flatGround(q,'#c4b494')","P=PH(g,['all','base','ue','leo']),k=KIT(g,P),q=P.all;flatGround(q,'#c4b494')")
+rep(" const cams={base:[0,1.7,-3.4,.05,.55,7.6],ue:[0,3.55,-8.7,.05,.9,6.2]};"," {const b=P.leo,[y,z]=st(13);put(b,'leop',.55,z-.4,HR+.35,1.5,y);put(b,'kaf',-.55,z-.35,HL-.35,1.64,y);for(const [s,x,d,r] of [['kj4',-1.45,-.9,HL-.4],['p2',1.45,-.9,HR+.4],['ro4',2.0,-.4,HR+.4],['p2',.15,-1.5,Math.PI]])put(b,s,x,z+d,r,s==='kj4'?1.5:1.42,y);{const j=jujika();place(j,1.2,y,z-.75,0,1.05);b.add(j);}}\n const cams={base:[0,1.7,-3.4,.05,.55,7.6],ue:[0,3.55,-8.7,.05,.9,6.2],leo:[0,3.55,-8.7,.05,.9,6.2]};")
+rep("const n=v==='ue'?v:'base';vis(P.base,n==='base');vis(P.ue,n==='ue');","const n=v==='ue'||v==='leo'?v:'base';vis(P.base,n==='base');vis(P.ue,n==='ue');vis(P.leo,n==='leo');")
+scene(rd('scenes.js'),"paj:scPaj,tou:scTou,pie:scPie")
+mapv(MAPR,LAB,CAM)
+story(rd('story.js'));works(rd('work.js'))
+rep("つぎの章：クリスマスの皇帝（準備中）'}","つぎの章：クリスマスの皇帝'},\n"+CH)
+save();print(len(s))

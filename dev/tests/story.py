@@ -21,6 +21,11 @@ async def main():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
+          if CI=='13':
+            if await pg.locator('#wk .wkgo[data-v=kime]').count():
+              K4+=1;await pg.screenshot(path=f'/tmp/k13_{k:02d}.png');await J('#wk .wkgo[data-v='+('kime' if K4>=3 else 'hoka')+']');await pg.wait_for_timeout(400);continue
+            N=await pg.locator('#wk .opt').count()
+            if N: await pg.screenshot(path=f'/tmp/k13_{k:02d}.png');await pg.locator('#wk .opt').nth(K4%N if N==3 else 0).click();await pg.wait_for_timeout(400);continue
           if CI=='12' and await pg.locator('#wk .opt').count(): await pg.screenshot(path=f'/tmp/k12_{i if "i" in dir() else 0}.png');await pg.locator('#wk .opt').nth(1).click();await pg.wait_for_timeout(300);continue
           if CI=='11' and await pg.locator('#wk .opt').count():
             o=await pg.evaluate("()=>[...document.querySelectorAll('#wk .opt')].map(e=>e.dataset.v)");await pg.screenshot(path=f'/tmp/st_11_n{k:02d}.png');v=o[2] if o[0]=='naze' else (getattr(sys,'q11',None) or list('hhkckhhh')).__getitem__(0);

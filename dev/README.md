@@ -4,7 +4,7 @@
 
 ## このゲームでの作り方
 - **`src.html` は、じかに書きかえない。** `chapters/base.html`（しくみと部品）と `chapters/c01/`（序章と第1章の中身）を直し、`python3 chapters/ch01.py` → `python3 build.py` → `node --check /tmp/g.js`。毎回、作り直す。
-- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/ch08.py && python3 chapters/ch09.py && python3 chapters/ch10.py && python3 chapters/ch11.py && python3 chapters/ch12.py && python3 chapters/kao.py`（章がふえたら、続けて順に）。次の章は `ch07.py`・`c07/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
+- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/ch08.py && python3 chapters/ch09.py && python3 chapters/ch10.py && python3 chapters/ch11.py && python3 chapters/ch12.py && python3 chapters/ch13.py && python3 chapters/kao.py`（章がふえたら、続けて順に）。次の章は `ch07.py`・`c07/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief13 に push される）。保存の名前は `karl_v1`、デバッグは `?debug=1`（`karl_debug`）。
 - 地図：経度 -7〜24・緯度 39.5〜58（`geo/ext2.js`）。1度 `MK=3.2`、東西のちぢみ `CF=.66`。変化は eu/rom/fra/alp/muk/tik/wake/aki/mon/ang/hun/kaw/gas/owa。
 - 地図の写真は、カメラが動き終わるまで待つ：`WAIT=9000 python3 tests/utusu.py map,gas`。
@@ -35,6 +35,7 @@
 - 第10章の戦い：まん中の川に船（`g` のマス、2×2）があり、`turnDN` が毎ターン `MAP` を書きかえて、乗っている部隊ごと1マス進める（`funeMap`）。`fune:1` で敵は船に乗らない。
 - 第11章（戦いなし、`ch11.py`・`c11/`）：場面 `kok`（夜の教会）`pru`（修道院の庭）`unk`(base/ame/ima 運河)、`yak:ut11/yo11/sb11`。地図 `unk`。部品：`tutiY` 土の山、`kuiR` 杭の列、`kagoT` 土のかご、`suki` すき。`kyokaiRo` に `yoru:1`（夜の窓）。作業 `koto11`（父の言葉、正解なし）、`unga11`（8週間の工事。雨と土の山で壁がくずれる）。`bgm:'senate'` は、この章の夜の教会だけ。
 - 第12章（`ch12.py`・`c12/`）：場面 `lun`（エルベ川の岸）`tur`（うつされる家族）`aac`(base 建てかけの教会/yu 温泉)`had`(base ひがた/ato 盛り土の村)、`hak:fst`、`yak:oki12`。地図 `sin`・`had`。部品：`hakkaku(段)` 八角の教会、`takaraG` 宝の牛車、`terpM` 盛り土。戦い `kita2`：**潮の満ち引き**（`turnKI`。5ターンの周期。3ターン引いて2ターン満ちる。満ちると `o`→`R`、いた部隊は近い岸へ流されて−7）。1ユニットの位置をマスの半分に置くとき `wp(1.5,…)` は使えない（MAP を読むので落ちる）。作業 `kimari12`。目安：攻めて6ターン・評価B、何もしないと22ターンめで敗北。
+- 第13章（戦いなし、`ch13.py`・`c13/`）：場面 `paj`(base/teki)`tou`(tega/base/haka トゥールの修道院)`pie`(base/tika/kagi/inori/kan 大聖堂の中)、`petro:leo`、`yak:ro13`。地図 `le13`・`ro13`。部品：`basirika(q,key)` 柱の列と金の丸天井の大聖堂、`kanN` 冠。人：`leop` 教皇レオ、`pas`、`zak`、`karo`/`kkan` ローマ風の衣のカール（`kkan` は冠つき）、立ち絵 `karl_r`・`karl_e`。作業 `sabaki13`・`kan13`。
 - **ベルンハルトは787年になくなる**（第10章のレヒ川のあと）。788年からは出さない。かわりに息子カール（立ち絵 `kart`、場面 `kj4`・よろい `kj9`）。
 
 ## 顔の描き分け（km さん 12/29「同じような顔がくり返し出ると、間違い探しのように混乱する」）
