@@ -1,0 +1,8 @@
+/* タッシロの裁判：3つのうったえを、聞いて考える。正解はない */
+WORKS.saiban10=async function(){
+ show('yak','sai');const W=$('#wk');W.classList.add('on');const D='<div class="wkday">788年　タッシロの裁判</div>';
+ const Q=[['アヴァール人に使いを送って、いっしょに、カールと戦おうとした。','証言したのは、カールの味方になった、バイエルンの家来たち。妻のリウトペルガが、すすめたのだという。手紙などの証拠があったとは、書かれていない。'],['「カールにちかうときは、心の中で、うそだと思っておけ」と、家来たちに言った。','これも、家来たちの証言。年代記は、タッシロが、みとめたと書いている。……書いたのは、カールの側の人である。'],['カールの父ピピンの遠征のとき、軍をすてて、かってに帰った。','本当だとしても、763年のこと。25年も前である。そのあと、タッシロは、何度も、カールの家族と会っている。なぜ、いま、うったえるのだろう？']],A=[];
+ wkSet(`${D}<b class="t">あなたも、裁判に出てみよう</b><p>うったえは、3つ。ひとつずつ聞いて、「罪になる」か、「おかしい」か、考えてみよう。</p><button class="wkgo" data-v="1">聞いてみる</button>`);await wkWait('button');
+ for(let i=0;i<3;i++){const q=Q[i];wkSet(`${D}<b class="t">うったえ ${i+1}／3</b><p style="background:#f0e4c4;color:#2a2018;border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.6">「タッシロは、${q[0]}」</p><p>${q[1]}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><button class="opt" style="padding:12px;font-size:14px;border-bottom:4px solid #e87a5a" data-v="t">罪になる</button><button class="opt" style="padding:12px;font-size:14px;border-bottom:4px solid #6ab4f0" data-v="o">おかしい</button></div>`);A.push(await wkWait('.opt'));}
+ const n=A.filter(a=>a==='t').length;wkSet(`${D}<b class="t">あなたの考え：罪になる ${n}つ、おかしい ${3-n}つ</b><p>${n===3?'どれも、罪になる、と考えた。もし、タッシロ自身に、反対の証人を呼ぶことがゆるされていたら、どうだろう？':n===0?'どれも、おかしい、と考えた。でも、国ざかいで、アヴァール人が、せまっていたことも、たしかだった。':'うったえごとに、考えを変えた。証拠や、年月を、くらべて考えたのだね。'}</p><p>集まりの人びとは、<b>死刑</b>だと声を上げた。カールは、命は助けることにした。</p><p style="font-size:12.5px;opacity:.88">今の研究者には、これは、バイエルンを手に入れるために、はじめから答えが決まっていた「見せるための裁判」だった、と考える人が多い。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');wkSet('');W.classList.remove('on');
+};

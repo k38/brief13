@@ -4,7 +4,7 @@
 
 ## このゲームでの作り方
 - **`src.html` は、じかに書きかえない。** `chapters/base.html`（しくみと部品）と `chapters/c01/`（序章と第1章の中身）を直し、`python3 chapters/ch01.py` → `python3 build.py` → `node --check /tmp/g.js`。毎回、作り直す。
-- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/ch08.py && python3 chapters/ch09.py && python3 chapters/kao.py`（章がふえたら、続けて順に）。次の章は `ch07.py`・`c07/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
+- 組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/ch08.py && python3 chapters/ch09.py && python3 chapters/ch10.py && python3 chapters/kao.py`（章がふえたら、続けて順に）。次の章は `ch07.py`・`c07/` を、`ch03.py`・`c03/` を手本に作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief13 に push される）。保存の名前は `karl_v1`、デバッグは `?debug=1`（`karl_debug`）。
 - 地図：経度 -7〜24・緯度 39.5〜58（`geo/ext2.js`）。1度 `MK=3.2`、東西のちぢみ `CF=.66`。変化は eu/rom/fra/alp/muk/tik/wake/aki/mon/ang/hun/kaw/gas/owa。
 - 地図の写真は、カメラが動き終わるまで待つ：`WAIT=9000 python3 tests/utusu.py map,gas`。
@@ -31,6 +31,8 @@
 - 第8章（戦い `haze`、`ch08.py`・`c08/`）：場面 `lip` `ver`(base/ato だれもいない岸/rou 老人) `hak`(hil/haha 墓) `haz`(base/ato/yake)、`yak:shi8/yoru8/fas/alk8`。地図 `snt` `has8`。作業 `naze8`（答えが1つではない問い）。ヴェルデンの場面は `bgm:'off'`（曲なし）。処刑の様子は描かない。
 - 第8章の戦い：`hasa:3`＝はさみうち（敵をはさんで向かいあう2マスに同じ側の部隊がいると 攻+3。敵も同じ）。3ターンめにテオデリヒの隊が左に出る。その前に上から6れつめより前へ出ると、敵が全員おそってくる（`enemyHA`）。
 - 第9章（戦いなし、`ch09.py`・`c09/`）：場面 `miz`（大雨のヴェーザー川）`era`(base/ko/yoru 雪のとりで) `bar`（ハイデの野）`att`(base/iku) `sen`（洗礼）、`yak:wid`。地図 `kou` `bar`。部品：`suibanM` 水盤、`soriM` そり、`yukidama` 雪だるま。作業 `tukai9`（使い・言葉・しるしをえらぶ。相手の気持ちの目もりつき）、`sono9`（記録・言い伝え・研究者の考えを見分ける）。
+- 第10章（戦い `dona`、`ch10.py`・`c10/`）：場面 `lec`（タッシロ）`reg`(base/aki 港) `enn`（夜の祈りと手紙）`kum`(base/ato とりで) `raa`（馬の病気）、`yak:sai`。地図 `bai` `dan`。部品：`yurtM` アヴァールの天幕、`niB` 荷舟、`dona` ドナウ川の面。作業 `saiban10`（裁判、正解なし）。
+- 第10章の戦い：まん中の川に船（`g` のマス、2×2）があり、`turnDN` が毎ターン `MAP` を書きかえて、乗っている部隊ごと1マス進める（`funeMap`）。`fune:1` で敵は船に乗らない。
 
 ## 顔の描き分け（km さん 12/29「同じような顔がくり返し出ると、間違い探しのように混乱する」）
 - `chapters/kaolib.js`（部品）と `chapters/kaodata.js`（ひとりずつ）。`python3 chapters/kao.py` を、**全部の章のあと、build.py の前**に動かす。各章の `POR` の古い絵は、ここで置きかわる。

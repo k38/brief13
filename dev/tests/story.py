@@ -21,6 +21,8 @@ async def main():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
+          if CI=='10' and await pg.locator('#wk .opt').count():
+            await pg.screenshot(path=f'/tmp/st_10_n{k:02d}.png');K4+=1;await J(f"#wk .opt[data-v={'to'[K4%2]}]");await pg.wait_for_timeout(600);continue
           if CI=='9' and await pg.locator('#wk .opt').count():
             o=await pg.evaluate("()=>[...document.querySelectorAll('#wk .opt')].map(e=>e.dataset.v)");sys.s9=getattr(sys,'s9',set());v=next((x for x in o if x not in sys.s9 and not x.startswith('ok')),None) if len(o[0])>1 else o[K4%3];K4+=1
             if v is None: v=next(x for x in o if x.startswith('ok'))
