@@ -3,12 +3,12 @@ const MAPDN=['PPPRRPPP','IIIRRIII','IIIRRIII','QAQRRQAQ','PPPRRPPP','FPPRRPPF','
 let FUNE=null;
 function mkUnitsDN(){
  const R=o=>bu(Object.assign({side:'r'},o)),E=o=>bu(Object.assign({side:'e',ban:null},o)),K=(id,x,y,sk,col,n)=>R({id,name:n||'フランクの騎兵',sk,cav:1,col,x,y,mhp:27,atk:8,def:5,mov:6}),J=(id,x,y,sk)=>R({id,name:'槍の歩兵',sk,x,y,mhp:28,atk:8,def:6,mov:4}),X=(id,x,y)=>R({id,name:'弓の兵',sk:'na',x,y,mhp:20,atk:6,def:4,mov:4,pila:6,sling:true}),
-  V=(id,x,y,col)=>E({id,name:'馬の弓兵',sk:'avh',cav:1,col,x,y,mhp:19,atk:7,def:3,mov:6,mode:'kite',rng:2,bow:4}),N=(id,x,y,sk,mode)=>E({id,name:'とりでの兵',sk,x,y,mhp:23,atk:8,def:4,mov:3,mode});
+  V=(id,x,y,col)=>E({id,name:'馬の弓兵',sk:'avh',cav:1,col,x,y,mhp:17,atk:6,def:3,mov:6,mode:'kite',rng:2,bow:4}),N=(id,x,y,sk,mode)=>E({id,name:'とりでの兵',sk,x,y,mhp:20,atk:7,def:4,mov:3,mode});
  const a=[R({id:'hero',ld:1,cav:1,name:'カール',sk:'kark',col:'white',deco:1,ban:'ka',x:6,y:9,mhp:34,atk:9,def:5,mov:5}),R({id:'be',name:'ベルンハルト',sk:'berk',big:1,x:6,y:8,mhp:29,atk:8,def:5,mov:4}),K('c1',7,9,'fr1','bay'),J('s1',5,8,'fs1'),
   R({id:'te',name:'テオデリヒ',sk:'teok',cav:1,big:1,col:'chest',x:1,y:9,mhp:30,atk:9,def:5,mov:6}),R({id:'me',name:'メギンフレト',sk:'megk',big:1,x:1,y:8,mhp:28,atk:8,def:5,mov:4}),J('s2',2,8,'fs2'),R({id:'z1',name:'ザクセンの兵',sk:'sx1',x:0,y:8,mhp:26,atk:8,def:5,mov:4}),
   J('s3',3,7,'fs1'),J('s4',4,7,'fs2'),X('x1',3,8),X('x2',4,8),
   N('a1',1,3,'av1','wait'),N('a2',6,3,'av2','wait'),N('b1',0,2,'av2','hold'),N('b2',7,2,'av1','hold'),N('b3',2,1,'av1','hold'),N('b4',5,1,'av2','hold'),V('v1',1,5,'dun'),V('v2',2,5,'grey'),V('v3',6,5,'bay'),V('v4',5,4,'dun'),
-  E({id:'ka',name:'カンプの守り手',sk:'avk',big:1,deco:1,ld:1,ridge:1,x:1,y:1,mhp:28,atk:8,def:5,mov:3,mode:'wait'}),E({id:'ku',name:'クメオベルクの守り手',sk:'avq',big:1,deco:1,ld:1,ridge:1,x:6,y:1,mhp:28,atk:8,def:5,mov:3,mode:'wait'})];
+  E({id:'ka',name:'カンプの守り手',sk:'avk',big:1,deco:1,ld:1,ridge:1,x:1,y:1,mhp:25,atk:8,def:4,mov:3,mode:'wait'}),E({id:'ku',name:'クメオベルクの守り手',sk:'avq',big:1,deco:1,ld:1,ridge:1,x:6,y:1,mhp:25,atk:8,def:4,mov:3,mode:'wait'})];
  a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;});return a;
 }
 const funeMap=y0=>{for(let y=0;y<H;y++)MAP[y]=MAP[y].slice(0,3)+(y===y0||y===y0+1?'gg':'RR')+MAP[y].slice(5);};
