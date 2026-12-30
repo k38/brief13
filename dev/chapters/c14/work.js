@@ -1,0 +1,13 @@
+/* 読みやすい文字をそろえる：①単語のあいだをあける ②小さな文字に直す */
+WORKS.moji14=async function(){
+ show('yak','gak14');const W=$('#wk');W.classList.add('on');const D='<div class="wkday">読みやすい本を作ろう</div>',PG='background:#f0e4c4;color:#2a2018;border-radius:8px;padding:12px 8px;margin:0 0 8px;text-align:center;';
+ const S='INPRINCIPIOERATVERBVM',K=[2,11,15],WD=[['IN','〜に'],['PRINCIPIO','はじめ'],['ERAT','あった'],['VERBVM','言葉が']],on={};let mi='';
+ wkSet(`${D}<b class="t">この本、読める？</b><p style="${PG}font:700 19px/1.5 Georgia,serif;letter-spacing:.02em">${S}</p><p>昔の本の多くは、大文字だけで、単語のあいだも、あいていなかった。ラテン語になれた人でも、読むのがたいへんだった。</p><button class="wkgo" data-v="1">読みやすくする</button>`);await wkWait('button');
+ while(true){const ok=Object.keys(on).length;wkSet(`${D}<b class="t">1. 単語の、あいだをあけよう</b><p style="font-size:12.5px">下の4つの単語が、かくれている。<b>単語の終わりの文字</b>を、タップしよう。　${ok}／3</p><div style="${PG}display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px">${[...S].map((c,i)=>`<button class="ltr" data-v="${i+1}" style="all:unset;cursor:pointer;font:700 21px/38px Georgia,serif;min-width:26px;text-align:center;color:#2a2018;${on[i+1]?'margin-right:16px;color:#a8352c':''}">${c}</button>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:5px;font-size:12px;margin-bottom:5px">${WD.map(w=>`<span style="background:#0004;border-radius:6px;padding:3px 8px">${w[0]}＝${w[1]}</span>`).join('')}</div>${mi}`);
+  const v=+await wkWait('.ltr');if(K.includes(v)){on[v]=1;mi='<p class="ok">そう、そこで切れる！</p>';}else mi='<p class="ng">そこは、単語のとちゅうみたい。下の単語と、見くらべよう。</p>';if(Object.keys(on).length===3)break;}
+ wkFx('あいだが、あいた！',true);
+ const L=[['G','g',['g','q','a']],['R','r',['n','r','v']],['E','e',['c','o','e']],['D','d',['b','d','p']]];let ms='';
+ for(let i=0;i<L.length;){const [u,a,o]=L[i];wkSet(`${D}<b class="t">2. 小さい文字を、えらぼう</b><p style="font-size:12.5px">丸くて、早く書けて、場所もとらない「小文字」。大文字と、同じ文字をえらぼう。　${i}／${L.length}</p><p style="${PG}font:700 52px/1.2 Georgia,serif">${u}</p><div class="opts">${o.map(x=>`<button class="opt" style="font:700 26px/1.3 Georgia,serif;padding:8px" data-v="${x}">${x}</button>`).join('')}</div>${ms}`);const v=await wkWait('.opt');if(v===a){i++;ms='<p class="ok">そのとおり！</p>';}else ms='<p class="ng">形がにているけれど、ちがう文字。もう一度！</p>';}
+ wkFx('そろった！',true);
+ wkSet(`${D}<b class="t">くらべてみよう</b><p style="${PG}font:700 14px/1.6 Georgia,serif;opacity:.75">${S}</p><p style="${PG}font:700 24px/1.5 Georgia,serif">In principio erat verbum.</p><p>「はじめに、言葉があった」。聖書の、有名な一文である。</p><p style="font-size:12.5px;opacity:.9">単語のあいだをあけ、小文字で書く、この読みやすい書き方は、修道院から修道院へと広まった。<b>今、英語の教科書にならんでいる小文字の、おおもとの形</b>である。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('.wkgo');wkSet('');W.classList.remove('on');
+};

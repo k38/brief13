@@ -21,6 +21,11 @@ async def main():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
+          if CI=='14':
+            if await pg.locator('#wk .ltr').count():
+              K4+=1;v=[1,2,11,15][min(K4-1,3)];await pg.screenshot(path=f'/tmp/k14_{k:02d}.png');await pg.locator(f'#wk .ltr[data-v="{v}"]').click();await pg.wait_for_timeout(300);continue
+            if await pg.locator('#wk .opt').count():
+              o=await pg.evaluate("()=>[...document.querySelectorAll('#wk .opt')].map(e=>e.dataset.v)");await pg.screenshot(path=f'/tmp/k14_{k:02d}.png');sys.s14=getattr(sys,'s14',set());v=next(x for x in o if x+o[0] not in sys.s14);sys.s14.add(v+o[0]);await J(f'#wk .opt[data-v="{v}"]');await pg.wait_for_timeout(300);continue
           if CI=='13':
             if await pg.locator('#wk .wkgo[data-v=kime]').count():
               K4+=1;await pg.screenshot(path=f'/tmp/k13_{k:02d}.png');await J('#wk .wkgo[data-v='+('kime' if K4>=3 else 'hoka')+']');await pg.wait_for_timeout(400);continue
