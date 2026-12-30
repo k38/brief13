@@ -89,7 +89,7 @@ Object.assign(POR,{
  karl_o:V(KA,{hc:'#d4cec4',hgc:'#c8c2b6',bc:'#b8b0a4',ex:['siwa','hou'],e:'maru',body:kaB}),karl_os:V(KA,{hc:'#d4cec4',hgc:'#c8c2b6',bc:'#b8b0a4',ex:['siwa','hou','kuma'],e:'tare',b:'tare',m:'he',body:kaB}),
  isak:kx({f:'hoso',sk:'#d09a6c',e:'ooki',ec:'#4a3018',b:'futo',bc:'#2a1e16',n:'wasi',m:'niko',k:'kuru',hc:'#2a1e16',h:'hooM',ex:['siwa'],body:furaF('#3f7a6a','#c89a4a','#e8d8a0')}),
  lud14:kx({f:'naga',sk:'#f0ccaa',e:'nemu',ec:'#4a7a9a',b:'hutu',bc:'#7a5a34',n:'sen',m:'sen',k:'wake',ku:'bob',hc:'#a87a4a',h:'busho',body:furaF('#3a5f9a','#b8482f','#f0e0b0')}),
- bizt:kx({f:'saki',sk:'#d8a880',e:'hoso',ec:'#3a2a1a',b:'hoso',bc:'#2a1c14',n:'taka',m:'niko',k:'naka',ku:'bob',hc:'#2a1c14',h:'ago',hat:['beru','#e8dcc0'],body:humei('#4a3a7a','#e8c050')}),
+ bizt:kx({f:'saki',sk:'#d8a880',e:'hoso',ec:'#3a2a1a',b:'hoso',bc:'#2a1c14',n:'taka',m:'niko',k:'naka',hc:'#2a1c14',h:'ago',hat:['beru','#e8dcc0'],body:humei('#4a3a7a','#e8c050')}),
  ein2:kx({f:'maru',sk:'#eec6a2',e:'tare',ec:'#5a4a2a',b:'yama',bc:'#a8a098',n:'dan',m:'niko',k:'kuru',hc:'#a8a098',ex:['siwa','hou'],body:furaF('#4a7a9a','#c87a3a','#e8dcc0')}),
  chab:kx({f:'saki',sk:'#f0c8a2',e:'hoso',ec:'#5a6a3a',b:'futo',bc:'#6a4424',n:'wasi',m:'naname',k:'naka',ku:'bob',hc:'#8a5a30',h:'kuti',body:furaF('#3f8a5a','#5a3a2a','#f0d070')}),
  ludd:kx({f:'kaku',sk:'#f4d0ae',e:'maru',ec:'#4a86ac',b:'turi',bc:'#a88440',n:'hiro',m:'hiro',k:'mizi',hc:'#c8a058',h:'futoi',body:furaF('#3a5a9a','#c8a040','#f0d070')}),

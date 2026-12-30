@@ -37,4 +37,4 @@ function decorSU(g){const np=o=>o.traverse(q=>q.userData.noPick=1),D=new THREE.G
  const b=baked('sukaza',()=>D);np(b);g.add(b);
  const s1=new THREE.Group(),s2=new THREE.Group();gake(s1,'su',1,0,H/2+1,-H/2-6,{h:6.5,ki:.35});s1.position.set(W/2+.05,.75,0);gake(s2,'sul',-1,0,H/2+2,-H/2-6,{h:6,ki:.3});s2.position.set(-W/2-.35,-.02,0);np(s1);np(s2);g.add(s1,s2);
  for(const [x,z,c] of [[-2.0,1.0,'#a8352c'],[.6,1.3,'#c8a040']]){const t=tento('#d8ccb0',c);place(t,x,0,H/2+z+.3,0,.85);np(t);g.add(t);}{const f=hata('ka');place(f,-.7,0,H/2+.4,0,1.3);np(f);g.add(f);}
- {const m=mountain(7,7,true,'#7f8a9a');place(m,-6,-.2,-H/2-22);np(m);const n=mountain(8,9,true,'#7f8a9a');place(n,5,-.2,-H/2-25);np(n);g.add(m,n);}}
+ for(const [x,z,R,h,sd] of [[-6,22,11,7.6,3],[5,25,12,9.6,8]]){const m=yukiYama(x,-H/2-z,R,h,sd,'#8f9c78',{k:.4,i:'#6c757a',i2:'#8b938c',s:'#e8edf0',n:44,m:13});np(m);g.add(m);}}
