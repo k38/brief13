@@ -321,13 +321,18 @@ function shieldM(g,x,y,z,ry,k,c,c2,p,rx=0){const q=new THREE.Group();q.userData.
 /* 北の国の大きなおの */
 function daneM(g,x,y,z,rx=0,rz=0){const q=new THREE.Group();q.userData.rg=.9;cy(q,.011,.012,.92,'#7a5230',0,.1,0,0,0,0,5);bx(q,.012,.17,.035,'#d6dce2',0,.49,-.105);bx(q,.014,.1,.05,'#c2c9d0',0,.49,-.065);bx(q,.022,.05,.05,'#9aa2aa',0,.49,-.018);q.position.set(x,y,z);q.rotation.set(rx,0,rz);g.add(q);return q;}
 /* 鎖かたびらの兵。o: c=下に着る服 m=よろいの色 lam=1 うろこのよろい hl=かぶと（nas 鼻あてつき / rnd 丸い / byz 赤い羽根 / turk 毛皮つき / bare なし） cp=マント sh=盾の形 sc,s2,sp=盾の色ともよう w=持ち物（sword/lance/spear/dane/bow/bare） kr=冠 */
+/* マント：腰からすその鎖かたびらより外をとおる、丸みのある布（表とうらの2枚と、ふち） */
+const mantoG=ride=>geo('manto'+(ride?1:0),()=>{const R=ride?[[.43,.082,.076,.012],[.36,.1,.09,.02],[.285,.112,.142,.05],[.22,.126,.166,.062],[.165,.132,.176,.066]]:[[.43,.082,.076,.012],[.36,.1,.088,.02],[.275,.112,.128,.045],[.19,.134,.162,.062],[.105,.15,.186,.072]],T=[-1,-.55,0,.55,1],p=(r,t,d)=>[r[1]*t,r[0],r[2]-r[3]*t*t+d],A=[],f=(a,b,c,e)=>A.push(...a,...b,...c,...a,...c,...e);
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){const a=R[i],b=R[i+1],s=T[j],t=T[j+1];f(p(a,s,.007),p(b,s,.007),p(b,t,.007),p(a,t,.007));f(p(a,t,-.007),p(b,t,-.007),p(b,s,-.007),p(a,s,-.007));}
+ for(let i=0;i<4;i++){const a=R[i],b=R[i+1];f(p(a,-1,-.007),p(b,-1,-.007),p(b,-1,.007),p(a,-1,.007));f(p(a,1,.007),p(b,1,.007),p(b,1,-.007),p(a,1,-.007));}for(let j=0;j<4;j++){const b=R[4],s=T[j],t=T[j+1];f(p(b,s,.007),p(b,s,-.007),p(b,t,-.007),p(b,t,.007));}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(A,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(new Array(A.length/3*2).fill(0),2));G.computeVertexNormals();return G;});
 function kusari(o,pose){const g=new THREE.Group(),m=o.m||'#8b9299',md=o.md||'#737a81',c=o.c||'#7a5a3a',h=o.h||'#6a5842',ride=pose==='ride';
  for(const s of [-1,1]){if(ride){bx(g,.07,.13,.085,m,s*.095,.155,-.035,-.75,0,s*.12);bx(g,.05,.13,.06,h,s*.112,.045,-.075,.15);bx(g,.046,.028,.1,'#3a281c',s*.112,-.025,-.1);}
   else{bx(g,.056,.15,.064,h,s*.048,.09,0);for(const y of [.05,.085])bx(g,.06,.01,.068,'#4a3a2c',s*.048,y,0);bx(g,.052,.028,.098,'#3a281c',s*.048,.014,-.016);}}
  if(!ride){cy(g,.112,.14,.03,c,0,.155,0,0,0,0,10);cy(g,.1,.134,.12,m,0,.215,0,0,0,0,10);cy(g,.124,.128,.012,md,0,.19,0,0,0,0,10);}else cy(g,.1,.125,.06,m,0,.245,0,0,0,0,10);
  bx(g,.178,.15,.138,m,0,.352,0);if(o.lam)for(let i=0;i<4;i++)bx(g,.184,.012,.144,md,0,.3+i*.035,0);else for(let i=0;i<3;i++)bx(g,.181,.008,.141,md,0,.315+i*.04,0);bx(g,.186,.024,.146,'#4a2e1c',0,.278,0);bx(g,.03,.03,.012,'#c9a23a',0,.278,-.078);
  if(o.ju){bx(g,.022,.085,.01,'#c8241e',.05,.365,-.076);bx(g,.07,.022,.01,'#c8241e',.05,.375,-.077);if(!o.cp){bx(g,.03,.13,.01,'#c8241e',0,.36,.076);bx(g,.1,.03,.01,'#c8241e',0,.375,.077);}}/* 十字のしるし */
- if(o.cp){bx(g,.2,.3,.018,o.cp,0,ride?.31:.275,.09,.12);bx(g,.19,.03,.1,o.cp,0,.424,.03);sp(g,.018,'#e8c04a',.07,.415,-.06);}
+ if(o.cp){g.add(mesh(mantoG(ride),M(o.cp),0,0,0));bx(g,.19,.038,.125,o.cp,0,.421,.042);sp(g,.018,'#e8c04a',.07,.415,-.06);}
  if(o.hl==='bare')cy(g,.056,.088,.026,c,0,.424,.012,0,0,0,9);else cy(g,.066,.1,.05,m,0,.432,.004,0,0,0,9);
  /* 鎖かたびらのそでは、ひじの先まで。その先に、下に着た服のそで口が見える */const W=o.w||'sword',cz=ride&&(W==='couch'||W==='lance'),arm=(s,h)=>{const e=o.yo?[s*.205,.35,-.012]:[s*.142,.332,cz&&s>0?.035:.008],q=k=>V3(...e).lerp(V3(...h),k).toArray();udeM(g,[s*.096,.402,0],e,q(.72),{w:.052,fw:.84,c:m,c2:c,sh:.044,el:m,hc:c,hr:.02});segM(g,e,q(.4),.05,.05,m);segM(g,q(.44),q(.5),.054,.054,md);const n=sp(g,.027,o.sk||SKIN,...h);n.userData.up=1;};
  arm(-1,o.yo?[-.31,.338,-.04]:ride?[-.13,.272,-.115]:[-.15,.265,-.105]);arm(1,o.yo?[.31,.338,-.04]:/* yo:1＝両手を横へのばす */cz?[.165,.325,-.1]:[.158,.268,-.112]);
