@@ -34,7 +34,7 @@ MAPR=''' const SNT=[9.33,52.21],VERD=[9.23,52.92],DET=[8.88,51.94],HAZ=[7.95,52.
 LAB='''L('ズンテル',9.75,52.35,'big',.1,'snt'),L('ヴェルデン',9.3,53.12,'hl',.1,'snt'),L('ヴェーザー川',8.85,52.6,'sea',.1,'snt'),L('アダルギスの軍',10.0,51.2,'hl',.1,'snt'),L('テオデリヒの軍',7.9,51.15,'hl',.1,'snt'),
   L('デトモルト',9.45,52.08,'big',.1,'has8'),L('パーダーボルン',9.45,51.55,'hl',.1,'has8'),L('ハーゼ川',7.9,52.75,'big',.1,'has8'),L('ティオンヴィル',6.7,49.1,'hl',.1,'has8'),L('ライン川',7.9,50.05,'sea',.1,'has8')'''
 CAM="snt:cm(9.1,52.0,20,8),has8:cm(8.0,51.0,30,11)"
-BATTLE=''' haze:{id:'haze',pside:'カールの軍',name:'ハーゼ川の戦い',era:'783年',par:8,map:MAPHA,pre:B8,units:mkUnitsHA,decor:decorHA,onTurn:turnHA,onEnemy:enemyHA,hasa:3,kill:['wa','ni'],killT:KATI8,td:{r:-1},tc:{F:2,o:2},gcol:'#8c9656',minR:.25,hiki:1.08,arrow:2,winH:'ハーゼ川の戦いに勝った',eauraT:'おさのはげまし',
+BATTLE=''' haze:{id:'haze',pside:'カールの軍',name:'ハーゼ川の戦い',era:'783年',par:8,map:MAPHA,pre:B8,units:mkUnitsHA,decor:decorHA,onTurn:turnHA,onEnemy:enemyHA,hasa:3,kill:['wa','ni'],killT:KATI8,td:{r:-1},tc:{F:2,o:2},gcol:'#8c9656',minR:.25,hiki:1.08,arrow:2,winH:'敵を退けた',eauraT:'おさのはげまし',
   duel:[['hero','wa',DU81],['hero','ni',DU82]],
   tn:{P:'草地',F:'林',o:'ぬかるみ',R:'ハーゼ川',r:'川の浅瀬'},tx:{R:'深くてわたれない',r:'守-1・進みにくい。敵の味方が、ここから来る',F:'守+1・進みにくい',o:'守-1・進みにくい'},top:{P:['#96a05a','#909a54'],F:['#617a3c','#657e40'],o:['#7a7048','#766c44']},
   note:'ふたりのおさ（オレンジの輪）を退ければ勝ち。<b>3ターンめ</b>に、テオデリヒの隊が、左からかけつける。それまでに前へ出すぎる（上から6れつめより前）と、敵がいっせいに<b>かこみに来る</b>。矢で投げ槍の兵をねらいながら、待とう。味方がそろったら<b>はさみうち</b>。敵をはさんで、<b>向かいあう2マス</b>に味方が立つと、<b>攻+3</b>。敵も同じことをしてくるので、ならんで守ろう。',

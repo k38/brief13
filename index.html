@@ -70,7 +70,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .fc b{display:block;font-size:14px}.fc em{font-style:normal;color:#ffb0a0;margin-left:4px}
 .vs{text-align:center;font-family:'Shippori Mincho B1',serif;font-weight:800}.vs span{display:block;font-size:28px;line-height:1.1;color:#ffd25a}
 .why{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.ti b{display:block}.ti span{font-size:13px;opacity:.85}
+.ti b{display:block}.ti span{font-size:13px;opacity:.85}.ti span b.abu{display:inline;color:#ffb39a}
 </style>
 <section id="battle" class="screen">
  <div id="dbgB" hidden><button id="dbgX" data-d="x">⚙</button><button data-d="win">勝つ</button><button data-d="lose">負ける</button><button data-d="unrest">解任（戦意）</button><button data-d="senate">解任（長引く）</button></div>
@@ -146,10 +146,11 @@ body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(
 .rg b.B{background:radial-gradient(circle at 35% 30%,#f0f2f4,#a9b0b8)}.rg b.C{background:radial-gradient(circle at 35% 30%,#e8b48a,#a8683a)}.rg b.D{background:radial-gradient(circle at 35% 30%,#d2483a,#6a120c);color:#ffd8cc}
 .rb.shake{animation:rsh .35s}@keyframes rsh{25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}}
 .rgo{margin-top:18px;width:100%;visibility:hidden}.rgo.on{visibility:visible}
+.rkati{display:table;margin:0 auto 10px;padding:3px 18px;border-radius:99px;background:linear-gradient(#f2d36a,#d9a441);color:#1b1612;font:800 17px/1.4 'Shippori Mincho B1',serif;letter-spacing:.12em;text-indent:.12em}.rkati[hidden]{display:none}.rkati.mu{background:#6a6058;color:#f0e4d0}
 .rnote{min-height:1.4em;margin-top:8px;font-size:13px;color:#ffd0c6}
 @media (prefers-reduced-motion:reduce){.rg b{opacity:1;transform:rotate(-8deg)}}
 </style>
-<div id="res" class="res"><div class="rb" id="rb"><h2 id="rh">勝利</h2>
+<div id="res" class="res"><div class="rb" id="rb"><div class="rkati" id="rkati">勝利</div><h2 id="rh">勝利</h2>
  <div class="rr"><span>速さ</span><i><s id="rs1b"></s></i><b id="rs1">0</b></div><small class="rsm" id="rs1s"></small>
  <div class="rr"><span>戦意</span><i><s id="rs2b"></s></i><b id="rs2">0</b></div><small class="rsm" id="rs2s"></small>
  <div class="rg"><span>評価</span><b id="rgl">A</b></div><div class="rnote" id="rnote"></div>
@@ -187,6 +188,7 @@ body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(
 </style>
 <style>
 .dtag.tp,.era.tp{cursor:pointer}.dtag.tp{border-color:var(--gold)}.dtag.tp small::after,.era.tp small::after{content:'';display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle,#1b1612 0 1.6px,#ff7a5a 2px);vertical-align:2px}
+.era.tp small::after{margin-left:4px}.top .era{min-width:50px}
 .plm{position:absolute;inset:0;z-index:70;transform:translateZ(0);display:none;place-items:center;padding:14px;background:#000b}.plm.on{display:grid}
 .pmb{width:100%;max-width:440px;padding:12px;background:#1b1612;border:2px solid var(--gold);border-radius:14px}
 .pmb h3{margin:0 0 2px;font:800 24px/1.25 'Shippori Mincho B1',serif;color:#f2c25a}.pmb p{margin:0 0 10px;font-size:14px;line-height:1.6}
@@ -2141,18 +2143,28 @@ const SCN={map:buildMap,hill:scTitle,osya:scOsya,yak:scYak,yuki:scYuki,pon:scPon
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
 function getScene(key){if(!SC[key])SC[key]=key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):(SCN[key]||scVoid)();return SC[key];}
+/* 使い終わった場面を片づける（光と影の絵・形・色のデータ）。持ち続けると iPhone でメモリが足りなくなり、ページが読みこみ直される（km さん 12/30）。
+   いまの場面・地図・戦っている盤と、さいごに見た3つは残す。もう一度使う時は、組み立て直す */
+let RECENT=[];
+function freeScene(k){const s=SC[k];if(!s||s===cur||s===BT||k==='map')return;delete SC[k];if(!s.g)return;const keep=new Set();for(const q in SC)if(SC[q]&&SC[q].g)SC[q].g.traverse(o=>{if(o.geometry)keep.add(o.geometry);});
+ const gone=new Set();s.g.traverse(o=>{if(o.shadow&&o.shadow.map){o.shadow.dispose();o.shadow.map=null;o.shadow.mapPass=null;}if(o.geometry&&!keep.has(o.geometry)){o.geometry.dispose();gone.add(o.geometry);}for(const m of [].concat(o.material||[])){if(m.map)m.map.dispose();}});
+ for(const b in BK)if(gone.has(BK[b]))delete BK[b];}
+function useScene(k){RECENT=[k,...RECENT.filter(x=>x!==k&&SC[x])];for(const x of Object.keys(SC))if(x!=='map'&&RECENT.indexOf(x)<0)RECENT.push(x);for(const x of RECENT.filter(x=>x!=='map').slice(4))freeScene(x);RECENT=RECENT.filter(x=>SC[x]);}
+/* 記録の写真は、先に作った kiroku/*.jpg（tools/kiroku.py）を使う。ない時だけ、その場でとって、すぐ片づける */
+const picOf=img=>SNAP[img]||'kiroku/'+img.replace(':','_')+'.jpg';
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
- const [n,v]=img.split(':'),sc=getScene(n),c=sc.pose&&(v||n!=='map')?sc.pose(v):sc.cam,isCur=sc===cur;let tgt=scene;
+ const [n,v]=img.split(':'),had=!!SC[n],sc=getScene(n),c=sc.pose&&(v||n!=='map')?sc.pose(v):sc.cam,isCur=sc===cur;let tgt=scene;
  if(!isCur){snapScene.add(sc.g);{const dd=Math.hypot(c[3],c[4],c[5]),k=sc.fog?Math.max(1,dd*1.6/sc.fog[2]):1;snapScene.fog=sc.fog?new THREE.Fog(sc.fog[0],sc.fog[1]*k,sc.fog[2]*k):null;}tgt=snapScene;}
  snapCam.position.set(c[0]+c[3]*.95,c[1]+c[4]*.9,c[2]+c[5]*.95);snapCam.lookAt(c[0],c[1]+.2,c[2]);{const dd=Math.hypot(c[3],c[4],c[5]);snapCam.near=dd>30?dd*.3:.1;snapCam.updateProjectionMatrix();}snapCam.updateMatrixWorld();
  ren.setRenderTarget(snapRT);ren.clear();ren.render(tgt,snapCam);ren.readRenderTargetPixels(snapRT,0,0,SW,SH,snapBuf);ren.setRenderTarget(null);
  if(!isCur)snapScene.remove(sc.g);if(v&&sc.unpose)sc.unpose();if(isCur&&sc.pose&&n!=='map')sc.pose(curVar||undefined);
  const cv2=document.createElement('canvas');cv2.width=SW;cv2.height=SH;const x=cv2.getContext('2d'),id=x.createImageData(SW,SH);
  for(let y=0;y<SH;y++)id.data.set(snapBuf.subarray((SH-1-y)*SW*4,(SH-y)*SW*4),y*SW*4);
- x.putImageData(id,0,0);return SNAP[img]=cv2.toDataURL('image/jpeg',.82);
+ x.putImageData(id,0,0);if(!had)freeScene(n);return SNAP[img]=cv2.toDataURL('image/jpeg',.82);
 }
+window.__pic=snap;
 let LASTMAP=null;
 function prevChapMap(){if(CURCH===null)return null;if(CH[CURCH].from)return CH[CURCH].from;for(let ci=CURCH;ci>=0;ci--){const c=CH[ci];const ls=ci===CURCH?[]:[...(c.pre||[]),...(c.post||[])];for(let i=ls.length-1;i>=0;i--){const b=ls[i].bg;if(b&&b.startsWith('map:')&&b!=='map:'+(SC.map?SC.map.openV:''))return b.split(':')[1];}}return null;}
 function show(name,variant){
@@ -2160,7 +2172,7 @@ function show(name,variant){
  if(curName!==key){fresh=true;DAY0=clock;
   if(cur)scene.remove(cur.g);camGen++;
   getScene(key);
-  cur=SC[key];curName=key;scene.add(cur.g);if(key==='map')cur.fresh=true;
+  cur=SC[key];curName=key;scene.add(cur.g);useScene(key);if(key==='map')cur.fresh=true;
   if(cur.cams&&cur.on)cur.on(variant||'base');scene.fog=cur.fog?new THREE.Fog(cur.fog[0],cur.fog[1],cur.fog[2]):null;
   labelEls.forEach(e=>e.el.remove());labelEls=(cur.labels||[]).map(l=>{const e=document.createElement('div');e.className='ml '+l.cl;e.textContent=l.t;lbl.appendChild(e);return {el:e,p:l.p,v:l.v};});
   $('#vig').classList.toggle('on',!!cur.vig);
@@ -2865,15 +2877,15 @@ function renderRec(){
  }else{
   let h='',any=false;
   CH.forEach((c,ci)=>{const es=EVENTS.map((e,i)=>[e,i]).filter(([e])=>e.ch===ci&&evOk(e.id));if(!es.length)return;any=true;
-   h+=`<h3 data-ch="${ci}">${c.short}　${c.name}</h3>`+es.map(([e,i])=>`<button class="evr" data-e="${i}"><img alt="" data-snap="${e.img}"${SNAP[e.img]?` src="${SNAP[e.img]}"`:''}><span><small>${e.y}</small><b>${e.n}</b></span>${e.b?'<i>戦い</i>':''}</button>`).join('');});
+   h+=`<h3 data-ch="${ci}">${c.short}　${c.name}</h3>`+es.map(([e,i])=>`<button class="evr" data-e="${i}"><img alt="" loading="lazy" decoding="async" data-snap="${e.img}" src="${picOf(e.img)}"><span><small>${e.y}</small><b>${e.n}</b></span>${e.b?'<i>戦い</i>':''}</button>`).join('');});
   body.innerHTML=any?h+'<p class="rempty">物語を進めると、出来事がふえていきます。</p>':'<p class="rempty">物語を進めると、出来事があらわれます。</p>';
-  const imgs=[...body.querySelectorAll('img[data-snap]:not([src])')];
-  const next=()=>{const im=imgs.shift();if(!im||!$('#rec').classList.contains('on'))return;im.src=snap(im.dataset.snap);setTimeout(next,40);};setTimeout(next,60);
+  /* 写真のファイルがない時だけ、1まいずつとる */const lack=[];let run=false;const next=()=>{const im=lack.shift();if(!im||!$('#rec').classList.contains('on')||!im.isConnected){run=false;return;}im.src=snap(im.dataset.snap);setTimeout(next,40);};
+  body.querySelectorAll('img[data-snap]').forEach(im=>{im.onerror=()=>{im.onerror=null;lack.push(im);if(!run){run=true;setTimeout(next,60);}};});
  }
 }
 let FS={};
 function recSheet(h,kind){const sh=$('#rsh');sh.dataset.kind=kind||'';sh.innerHTML=`<div class="rsc">${h}<button class="rsx">とじる</button></div>`;sh.classList.add('on');}
-function evHTML(pos,dir){const E=EVENTS[evList[pos]];return `<div class="evc${dir?' sl'+dir:''}"><img class="rimg" alt="" src="${snap(E.img)}"><small>${E.y}　${CH[E.ch].short}${E.b?'・戦い':''}</small><b class="rt">${furi(E.n,FS={})}</b><p>${furi(E.t,FS)}</p></div>`;}
+function evHTML(pos,dir){const E=EVENTS[evList[pos]];return `<div class="evc${dir?' sl'+dir:''}"><img class="rimg" alt="" src="${picOf(E.img)}" onerror="this.onerror=null;this.src=window.__pic('${E.img}')"><small>${E.y}　${CH[E.ch].short}${E.b?'・戦い':''}</small><b class="rt">${furi(E.n,FS={})}</b><p>${furi(E.t,FS)}</p></div>`;}
 function evNav(pos){return `<button class="evp" aria-label="前の出来事"${pos?'':' disabled'}>‹</button><span>${pos+1} / ${evList.length}</span><button class="evn" aria-label="つぎの出来事"${pos<evList.length-1?'':' disabled'}>›</button>`;}
 function showEv(pos,dir){
  if(pos<0||pos>=evList.length)return;evPos=pos;const sh=$('#rsh');
@@ -3985,6 +3997,9 @@ function logMark(){
  if(LOGG)LOGG.parent&&LOGG.parent.remove(LOGG);LOGG=new THREE.Group();BT.fx.add(LOGG);
  for(const [id,x] of F.log||[]){if(!U.some(u=>u.id===id&&!u.gone))continue;for(const y of LOGR(x)){const p=wp(x,y),m=new THREE.Mesh(geo('lgm',()=>new THREE.PlaneGeometry(.94,.94).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:'#ff4a2a',transparent:true,opacity:.42,depthWrite:false}));m.position.set(p.x,p.y+.02,p.z);m.renderOrder=1;m.userData.noPick=1;LOGG.add(m);const v=new THREE.Mesh(geo('lgv',()=>{const s=new THREE.Shape();s.moveTo(-.2,-.12);s.lineTo(0,.12);s.lineTo(.2,-.12);s.lineTo(.2,0);s.lineTo(0,.24);s.lineTo(-.2,0);return new THREE.ShapeGeometry(s).rotateX(-Math.PI/2).rotateY(Math.PI);}),new THREE.MeshBasicMaterial({color:'#fff0d8',transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide}));v.position.set(p.x,p.y+.03,p.z);v.renderOrder=2;v.userData.noPick=1;LOGG.add(v);}}
 }
+/* マスの説明と、部隊の札に、あぶない所を出す（km さん 12/30） */
+const maruAt=(x,y)=>(F.log||[]).some(([id,c])=>c===x&&U.some(u=>u.id===id&&!u.gone)&&LOGR(x).includes(y));
+const maruTx=(x,y)=>maruAt(x,y)?'<b class="abu">つぎのターンのはじめに、ここへ丸太が落ちてくる。最初に当たった部隊は、戦意が8へる。</b>':'';
 async function logRoll(){
  const L=F.log||[];F.log=[];logMark();
  for(const [id,x] of L){if(!U.some(u=>u.id===id&&!u.gone))continue;const ys=LOGR(x);let t=null,yn=ys[ys.length-1];for(const y of ys){const o=unitAt(x,y);if(o){t=o;yn=y;break;}}
@@ -4203,6 +4218,10 @@ function mkUnitsKI(){
 }
 const HIG=()=>{const L=[];MAPKI.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='o')L.push([x,y]);}));return L;};
 function sioIro(k){const c={hi:['#a08e6c','#978564'],mi:['#7c9098','#74888f'],ta:['#4c7f9a','#477892']}[k];for(const [x,y] of HIG()){const t=TILES[y*W+x];if(t){t.material=t.material.slice();t.material[2]=M(c[(x+y)%2]);}}}
+/* マスの説明と、部隊の札に、潮のことを出す（km さん 12/30）。p＝周期の何ターンめか（0〜2 引き潮、3〜4 満ち潮） */
+const sioP=()=>(F.turn-1)%5,isHig=(x,y)=>MAPKI[y]&&MAPKI[y][x]==='o';
+const sioTx=(x,y)=>{if(!isHig(x,y))return '';const p=sioP();return p>2?`いまは海で、わたれない。${p===4?'つぎのターン':'2ターンあと'}に潮が引いて、歩けるようになる。`:p===2?'守-1。<b class="abu">つぎのターンのはじめに、海になる！ のこっていた部隊は、岸へ流されて、戦意が7へる。</b>':`守-1。${3-p}ターンあとのはじめに、海になる。のこっていた部隊は、岸へ流されて、戦意が7へる。`;};
+const sioTag=u=>isHig(u.x,u.y)&&sioP()<3?(sioP()===2?'つぎのターン、潮に流される 戦意-7':`あと${2-sioP()}ターンは安全。そのあと潮が満ちる`):'';
 async function turnKI(){const t=F.turn,p=(t-1)%5;S.busy=true;
  if(t===1){sioIro('hi');F.sio='hi';}
  if(p===2){sioIro('mi');if(t<5)await talk(T12A);for(const u of U)if(u.side==='r'&&!u.gone&&MAP[u.y][u.x]==='o')pop(u,'潮が来る！','r');}
@@ -4393,7 +4412,7 @@ function art(u){
  return s;
 }
 function info(u){
- const tags=[];if(u.nige)tags.push('下がっている 守-3');if(u.climb&&BD&&BD.onEnemy)tags.push('山道をのぼれる');if(u.mode==='sleep')tags.push('眠っている。近くで戦いの音がすると、目をさます');if(u.shield)tags.push('楯のかげ 守+2');if(u.pila)tags.push('矢×'+u.pila+(u.long?'（3マス先まで）':''));if(u.mode==='snipe')tags.push('毎ターン、'+(u.rng||3)+'マス先まで矢を射る（'+(u.bow||6)+'）','となりに敵がいると射られない');if(u.ridge)tags.push('退けたい相手');if(u.ld)tags.push('となりの味方 攻+2');if(u.mode==='wait')tags.push('その場で待ちかまえている');if(u.mode==='hold')tags.push('近づくと攻めてくる');if(u.cav)tags.push('騎馬');if(u.um)tags.push('馬をねらって射る');if(u.lame)tags.push('馬を失った');if(u.lan)tags.push('3マス以上走って攻めると 攻+3');if(u.axe)tags.push(u.tired?'息が切れている':'おの：馬に 攻+3');if(u.vip)tags.push(u.noatk?'戦えない。守って出口まで進めよう':'出口まで進めよう');
+ const tags=[];if(u.nige)tags.push('下がっている 守-3');if(u.climb&&BD&&BD.onEnemy)tags.push('山道をのぼれる');if(BD&&BD.tagF&&!u.gone){const q=BD.tagF(u);if(q)tags.push(q);}if(u.mode==='sleep')tags.push('眠っている。近くで戦いの音がすると、目をさます');if(u.shield)tags.push('楯のかげ 守+2');if(u.pila)tags.push('矢×'+u.pila+(u.long?'（3マス先まで）':''));if(u.mode==='snipe')tags.push('毎ターン、'+(u.rng||3)+'マス先まで矢を射る（'+(u.bow||6)+'）','となりに敵がいると射られない');if(u.ridge)tags.push('退けたい相手');if(u.ld)tags.push('となりの味方 攻+2');if(u.mode==='wait')tags.push('その場で待ちかまえている');if(u.mode==='hold')tags.push('近づくと攻めてくる');if(u.cav)tags.push('騎馬');if(u.um)tags.push('馬をねらって射る');if(u.lame)tags.push('馬を失った');if(u.lan)tags.push('3マス以上走って攻めると 攻+3');if(u.axe)tags.push(u.tired?'息が切れている':'おの：馬に 攻+3');if(u.vip)tags.push(u.noatk?'戦えない。守って出口まで進めよう':'出口まで進めよう');
  return `<div class="ui"><svg viewBox="0 0 60 60" class="ico">${art(u)}</svg><div class="uc"><div class="un">${u.name}${u.done&&u.side==='r'?'<small>行動ずみ</small>':''}</div><div class="bar ${u.side}"><i style="width:${u.hp/u.mhp*100}%"></i></div><div class="st"><span>戦意 ${u.hp}/${u.mhp}</span><span>攻 ${u.atk}</span><span>守 ${u.def}</span><span>移 ${u.mov}</span></div><div class="tg">${tags.map(x=>`<i>${x}</i>`).join('')}<i class="tr">${tr(u.x,u.y).n}</i></div></div></div>`;
 }
 function fc(a,d,t){
@@ -4408,7 +4427,7 @@ function panel(){
   h=info(u)+`<div class="ab">${adj?'<button data-a="atk">攻撃</button>':''}${pr?`<button data-a="pila" class="go2">${u.cata?'石を飛ばす':'矢を射る'}（残り${u.pila}）</button>`:''}${BD.rally&&u.id==='hero'&&!F.rallied&&U.some(o=>o.side==='r'&&!o.gone&&o!==u&&md(o,u)===1)?`<button data-a="rally" class="go2">${BD.rallyLabel||'名を呼んで励ます'}</button>`:''}${BD.sally&&u.id==='hero'&&!F.sallied?'<button data-a="sally" class="go2">門を開いて打って出る</button>':''}${BD.ume&&umeT(u)?'<button data-a="ume" class="go2">'+(BD.umeL||'石でうめる')+'</button>':''}${BD.yobi&&u.id==='hero'&&!F.yobi?'<button data-a="yobi" class="go2">予備の隊を出す</button>':''}${BD.feint&&u.id===(BD.feintBy||'hero')&&!F.feinted?'<button data-a="feint" class="go2">退くふりをする</button>':''}${BD.stakes&&adjStk(u).length?'<button data-a="stake" class="go2">'+(BD.stakeN||'杭を抜く')+'</button>':''}${mudT(u)?'<button data-a="mud" class="go2">水と泥を流す</button>':''}<button data-a="wait">待機</button>${S.noUndo?'':'<button data-a="undo">もどる</button>'}</div>`;}
  else if(S.mode==='tgt')h=(S.tgt?fc(S.sel,S.tgt,S.act):info(S.sel)+'<div class="pm">ねらう敵をタップ</div>')+`<div class="ab">${S.tgt?'<button data-a="ok">決定</button>':''}<button data-a="back">もどる</button></div>`;
  else if(S.mode==='sel')h=info(S.sel)+'<div class="ab"><button data-a="cancel">えらび直す</button></div>';
- else if(S.look)h=S.look.u?info(S.look.u):`<div class="ti"><b>${tr(S.look.x,S.look.y).n}</b><span>${(BD.tx||{})[MAP[S.look.y][S.look.x]]||TX[MAP[S.look.y][S.look.x]]}</span></div>`;
+ else if(S.look)h=S.look.u?info(S.look.u):`<div class="ti"><b>${tr(S.look.x,S.look.y).n}</b><span>${(BD.txF&&BD.txF(S.look.x,S.look.y))||(BD.tx||{})[MAP[S.look.y][S.look.x]]||TX[MAP[S.look.y][S.look.x]]}</span></div>`;
  else h='<div class="pm">部隊をタップして動かそう</div>';
  $('#panel').innerHTML=h;
 }
@@ -4732,10 +4751,10 @@ const BATTLES={
   note:'しんがりの隊長（オレンジの輪）を退ければ勝ち。<b>林には、敵がかくれている。</b>となりまで行くと、とつぜんおそわれる。<b>猟師の老人</b>は、3マス先までにかくれた敵を見つけられる（ほかの部隊は2マス）。老人を林の少し手前まで進めて、見つけてから攻めよう。敵が見つかるのは、待機や攻撃で、行動を決めたあと。それまでは、もどれる。ただし老人は弱いので、たたかいは仲間にまかせよう。',
   goal:['しんがりの隊長を退ける','カール（金の輪）が退く'],
   fail:{unrest:{hist:'弟の兵が来なかったので、カールの軍は小さかった。じっさいのカールは、アングレームで兵を集めなおしてから進んでいる。'},senate:{hist:'フナルドは土地をよく知っていて、何度もカールの軍をふりきった。じっさいには、追いつくことはできなかったといわれる。'}}},
- eres:{id:'eres',pside:'カールの軍',name:'エーレスブルクの戦い',era:'772年',par:7,map:MAPEB,pre:B2,units:mkUnitsEB,decor:decorEB,onTurn:turnEB,onRout:u=>{if(u.id==='yl'||u.id==='yr')logMark();},capt:'I',captN:2,captPop:'中へ入った！',captT:KATI2,ume:true,umeW:u=>u.ono,umeL:'おので、さくを切る',umeP:'さくを切りたおした！',umeC:'e',umeF:sakeF,te:{I:2,A:2,Q:2,X:1,e:1,K:1,F:1},gcol:'#8c8a52',minR:.25,arrow:2,winH:'丘をとった',eauraT:'とりでの長のはげまし',
+ eres:{id:'eres',pside:'カールの軍',name:'エーレスブルクの戦い',era:'772年',par:7,map:MAPEB,pre:B2,units:mkUnitsEB,decor:decorEB,onTurn:turnEB,onRout:u=>{if(u.id==='yl'||u.id==='yr')logMark();},capt:'I',captN:2,captPop:'中へ入った！',captT:KATI2,ume:true,umeW:u=>u.ono,umeL:'おので、さくを切る',umeP:'さくを切りたおした！',umeC:'e',umeF:sakeF,te:{I:2,A:2,Q:2,X:1,e:1,K:1,F:1},txF:maruTx,tagF:u=>maruAt(u.x,u.y)&&u.side==='r'?'つぎのターン、丸太に当たるかも 戦意-8':'',gcol:'#8c8a52',minR:.25,arrow:2,winH:'丘をとった',eauraT:'とりでの長のはげまし',
   duel:[['hero','os',DU21]],
-  tn:{P:'草地',F:'しげみ',H:'坂',I:'とりでの中',A:'丸太を落とす台',X:'門のさく',e:'切りたおしたさく',K:'岩',Q:'丸太と土の壁'},tx:{H:'低い所を攻めると 攻+2。丸太が転がってくる',K:'通れない。ここで丸太が止まる',X:'通れない。となりの「おのの兵」が切りたおせる',I:'ここに2部隊が入ると勝ち',A:'高い所から攻めると 攻+2。とりでの中へつながっている',F:'守+1・進みにくい。丸太は落ちてこない',P:'岩より下は、丸太がとどかない'},top:{P:['#989458','#928e52'],F:['#6a7c42','#6e8046'],H:['#aca264','#a69c5e'],I:['#b8a470','#b29e6a'],A:['#a88a5c','#a28456'],Q:['#7c7048','#7c7048'],X:['#a2925c','#9c8c56'],K:['#8a8468','#868064'],e:['#a08458','#9a7e52']},
-  note:'とりでの中に、2部隊が入れば勝ち。<b>赤くなった列には、つぎのターンのはじめに丸太が落ちてくる。</b>最初に当たった部隊が、傷を受ける。その前に、列からはなれるか、<b>岩のかげ</b>に入ろう。台の上の「丸太を落とす兵」を退ければ、丸太は止まる。弓なら2マス先からねらえる。門のさくは<b>「おのの兵」</b>が、となりから切りたおせる。',
+  tn:{P:'草地',F:'しげみ',H:'坂',I:'とりでの中',A:'丸太を落とす台',X:'門のさく',e:'切りたおしたさく',K:'岩',Q:'丸太と土の壁'},tx:{H:'低い所を攻めると 攻+2。赤い列では、つぎのターンのはじめに丸太が落ちてきて、最初に当たった部隊の戦意が8へる',K:'通れない。ここで丸太が止まる',X:'通れない。となりの「おのの兵」が切りたおせる',I:'ここに2部隊が入ると勝ち',A:'高い所から攻めると 攻+2。とりでの中へつながっている',F:'守+1・進みにくい。丸太は落ちてこない',P:'岩より下は、丸太がとどかない'},top:{P:['#989458','#928e52'],F:['#6a7c42','#6e8046'],H:['#aca264','#a69c5e'],I:['#b8a470','#b29e6a'],A:['#a88a5c','#a28456'],Q:['#7c7048','#7c7048'],X:['#a2925c','#9c8c56'],K:['#8a8468','#868064'],e:['#a08458','#9a7e52']},
+  note:'とりでの中に、2部隊が入れば勝ち。<b>赤くなった列には、つぎのターンのはじめに丸太が落ちてくる。</b>最初に当たった部隊の<b>戦意が8へる</b>。その前に、列からはなれるか、<b>岩のかげ</b>に入ろう。台の上の「丸太を落とす兵」を退ければ、丸太は止まる。弓なら2マス先からねらえる。門のさくは<b>「おのの兵」</b>が、となりから切りたおせる。',
   goal:['とりでの中に、2部隊が入る','カール（金の輪）が退く'],
   fail:{unrest:{lines:[{bg:'erz',tag:['','エーレスブルク'],sp:'kerai',t:'とりでには入りました。ですが……もう、森の奥へ進める兵が、いません。'}],hist:'フランクの兵は、武器も食べ物も自分で用意して集まった農民や地主だった。たくさんうしなえば、つぎの年の軍も集まらなくなる。',msg:'とりでは落ちたが、のこった兵はわずかだった。'},senate:{lines:[{bg:'erz',tag:['','エーレスブルク'],sp:'kerai',t:'手間どるあいだに、森から、つぎつぎとザクセンの兵が集まってきました！'}],title:'囲まれた',hist:'ザクセンの人びとは、集落ごとに武器をとって集まった。土地をよく知る相手の中で、長くとどまるのは、あぶなかった。',msg:'戦いが長引くあいだに、まわりの森は、敵でいっぱいになってしまった。'}}},
  susa:{id:'susa',pside:'カールの軍',name:'スーザの谷の戦い',era:'773年',par:8,map:MAPSU,pre:B3,units:mkUnitsSU,decor:decorSU,onTurn:turnSU,onEnemy:enemySU,capt:'I',captN:2,captPop:'壁のうしろへ！',captT:KATI3,te:{H:2,v:2,K:2,Q:2,G:1},gcol:'#87915a',minR:.25,arrow:2,winH:'うしろに出た',eauraT:'王のはげまし',
@@ -4756,19 +4775,19 @@ const BATTLES={
   note:'敵は、<b>三つの土の壁</b>で待っている。壁の上（または、そのむこう）に<b>2部隊が上がる</b>か、守り手がへると、敵は、うしろの壁へ<b>下がりはじめる</b>。下がるあいだは<b>守-3</b>。足の速い<b>馬の隊</b>で追いかけて、立てなおす前に、数をへらそう。壁のまん中は、とがった丸太でのぼれない。両わきの林とぬかるみは、通りぬけられる。さいごの壁の中に、3部隊が入れば勝ち。',
   goal:['さいごの壁の中に、3部隊が入る','カール（金の輪）が退く'],
   fail:{unrest:{lines:[{bg:'boh:ato',tag:['','ボホルト'],sp:'teod',right:1,t:'壁は、取りました。……ですが、こちらも、ぼろぼろです。ヴェーザー川まで進むのは、とても……。'}],hist:'いくつもの壁を順に使って戦うのは、数の少ない側が、時間をかせぎ、相手をつかれさせるやり方である。',msg:'壁はこえたが、のこった兵はわずかだった。'},senate:{lines:[{bg:'boh',tag:['','ボホルト'],sp:'teod',right:1,t:'森から、つぎつぎと人が集まってきます。このままでは、かこまれます！'}],title:'こえられない壁',hist:'ザクセン人は、その土地の人びとだった。戦いが長引けば、となりの村から、すぐに助けが来た。',msg:'手間どるあいだに、まわりの森は、敵の味方でいっぱいになった。'}}},
- haze:{id:'haze',pside:'カールの軍',name:'ハーゼ川の戦い',era:'783年',par:8,map:MAPHA,pre:B8,units:mkUnitsHA,decor:decorHA,onTurn:turnHA,onEnemy:enemyHA,hasa:3,kill:['wa','ni'],killT:KATI8,td:{r:-1},tc:{F:2,o:2},gcol:'#8c9656',minR:.25,hiki:1.08,arrow:2,winH:'ハーゼ川の戦いに勝った',eauraT:'おさのはげまし',
+ haze:{id:'haze',pside:'カールの軍',name:'ハーゼ川の戦い',era:'783年',par:8,map:MAPHA,pre:B8,units:mkUnitsHA,decor:decorHA,onTurn:turnHA,onEnemy:enemyHA,hasa:3,kill:['wa','ni'],killT:KATI8,td:{r:-1},tc:{F:2,o:2},gcol:'#8c9656',minR:.25,hiki:1.08,arrow:2,winH:'敵を退けた',eauraT:'おさのはげまし',
   duel:[['hero','wa',DU81],['hero','ni',DU82]],
   tn:{P:'草地',F:'林',o:'ぬかるみ',R:'ハーゼ川',r:'川の浅瀬'},tx:{R:'深くてわたれない',r:'守-1・進みにくい。敵の味方が、ここから来る',F:'守+1・進みにくい',o:'守-1・進みにくい'},top:{P:['#96a05a','#909a54'],F:['#617a3c','#657e40'],o:['#7a7048','#766c44']},
   note:'ふたりのおさ（オレンジの輪）を退ければ勝ち。<b>3ターンめ</b>に、テオデリヒの隊が、左からかけつける。それまでに前へ出すぎる（上から6れつめより前）と、敵がいっせいに<b>かこみに来る</b>。矢で投げ槍の兵をねらいながら、待とう。味方がそろったら<b>はさみうち</b>。敵をはさんで、<b>向かいあう2マス</b>に味方が立つと、<b>攻+3</b>。敵も同じことをしてくるので、ならんで守ろう。',
   goal:['ふたりのおさを退ける','カール（金の輪）が退く'],
   fail:{unrest:{lines:[{bg:'haz',tag:['','ハーゼ川'],sp:'bern',right:1,t:'おさは退いた。……だが、こちらも、ぼろぼろだ。これでは、もう一度おそわれたら、もたんぞ。'}],hist:'デトモルトの戦いのあと、カールはパーダーボルンで兵を待った。勝っても、兵を失いすぎれば、先へは進めない。',msg:'勝ったが、のこった兵はわずかだった。'},senate:{lines:[{bg:'haz',tag:['','ハーゼ川'],sp:'teod',right:1,t:'川のむこうから、敵が、つぎつぎと来ます。このままでは、ズンテルの、くり返しです！'}],title:'終わらない戦い',hist:'ザクセン人には、家や家族が、すぐ近くにあった。戦いが長引けば、助けが来るのは、いつも、むこうのほうだった。',msg:'手間どるあいだに、川のむこうから、敵の味方が集まってきた。'}}},
- dona:{id:'dona',pside:'カールの軍',name:'ドナウ川のとりで',era:'791年',par:9,map:MAPDN,pre:BT10,units:mkUnitsDN,decor:decorDN,onTurn:turnDN,fune:1,kill:['ka','ku'],killT:KATI10,te:{A:1,Q:1,I:0,g:0},td:{A:1,g:-1},tc:{A:2,g:1},gcol:'#90944e',minR:.25,hiki:1.1,arrow:2,winH:'二つのとりでを取った',eauraT:'守り手のはげまし',
+ dona:{id:'dona',pside:'カールの軍',name:'ドナウ川のとりで',era:'791年',par:9,map:MAPDN,pre:BT10,units:mkUnitsDN,decor:decorDN,onTurn:turnDN,fune:1,kill:['ka','ku'],killT:KATI10,te:{A:1,Q:1,I:0,g:0},td:{A:1,g:-1},tc:{A:2,g:1},gcol:'#90944e',minR:.25,hiki:1.1,arrow:2,winH:'とりでを取った',eauraT:'守り手のはげまし',
   duel:[['hero','ku',DU101]],
   tn:{P:'草地',F:'林',R:'ドナウ川',g:'船の上',A:'土の壁',Q:'とがった丸太の壁',I:'とりでの中'},tx:{R:'深くてわたれない',g:'守-1。毎ターン、川を1マス進む',A:'のぼるのに時間がかかる。守+1',Q:'のぼれない',I:'川のほうには、壁がない',F:'守+1・進みにくい'},top:{P:['#9a9c54','#94964e'],F:['#657c3e','#697f42'],A:['#a08a5c','#9a8456'],Q:['#8a7650','#86724c'],I:['#b4a66a','#aea064'],g:['#4a86a0','#4a86a0'],R:['#4a86a0','#4a86a0']},
   note:'川の両岸に、二つのとりでがある。<b>ふたりの守り手</b>（オレンジの輪）を退ければ勝ち。まん中の<b>船</b>は、毎ターンのはじめに、乗っている部隊ごと、<b>1マス進む</b>。<b>5〜6ターンめ</b>には、壁のうしろへ着いて、川から上がれる。船に乗って、むこう岸へわたることもできる。<b>馬の弓兵</b>は、ひとりになった部隊をねらってくるので、ならんで進もう。',
   goal:['二つのとりでの守り手を退ける','カール（金の輪）が退く'],
   fail:{unrest:{lines:[{bg:'kum',tag:['','ドナウ川ぞい'],sp:'kart',right:1,t:'とりでは取りました。……ですが、この先は、もっと長い草原です。この人数では、とても進めません。'}],hist:'カールは、大きな軍を三つに分け、船で食べ物を運ばせた。人数と、したくの大きさで、相手をおどろかせる作戦だった。',msg:'とりでは取ったが、のこった兵はわずかだった。'},senate:{lines:[{bg:'kum',tag:['','ドナウ川ぞい'],sp:'megi',right:1,t:'草原から、つぎつぎに騎馬の兵が！ このままでは、船の食べ物まで、うばわれます！'}],title:'こえられない川',hist:'アヴァール人は、弓と馬の戦いで、200年も、まわりの国をおそれさせてきた。',msg:'手間どるあいだに、草原から、騎馬の兵が集まってきた。'}}},
- kita2:{id:'kita2',pside:'カールの軍',name:'ひがたの海の戦い',era:'797年',par:9,map:MAPKI,pre:BT12,units:mkUnitsKI,decor:decorKI,onTurn:turnKI,capt:'I',captN:3,captPop:'村へ上がった！',captT:KATI12,te:{I:1},td:{o:-1},tc:{o:1,F:2},gcol:'#8a8468',minR:.25,hiki:1.08,arrow:2,winH:'ひがたをわたった',eauraT:'おさのはげまし',
+ kita2:{id:'kita2',pside:'カールの軍',name:'ひがたの海の戦い',era:'797年',par:9,map:MAPKI,pre:BT12,units:mkUnitsKI,decor:decorKI,onTurn:turnKI,capt:'I',captN:3,captPop:'村へ上がった！',captT:KATI12,te:{I:1},txF:sioTx,tagF:sioTag,td:{o:-1},tc:{o:1,F:2},gcol:'#8a8468',minR:.25,hiki:1.08,arrow:2,winH:'村に上がった',eauraT:'おさのはげまし',
   duel:[['hero','ki',DU121]],
   tn:{P:'草の岸',F:'しげみ',o:'ひがた',R:'海',I:'盛り土の村'},tx:{P:'潮が満ちても、水につからない',o:'守-1。潮が満ちると、海になる',R:'わたれない。ひがたなら、潮が引くと、歩ける',I:'高いので、低い所を攻めると 攻+2。ここに3部隊が上がると勝ち',F:'守+1・進みにくい'},top:{P:['#96a05a','#909a54'],F:['#7c8c48','#768644'],o:['#a08e6c','#978564'],R:['#4c7f9a','#477892'],I:['#a8a45e','#a09c58']},
   note:'<b>ひがた</b>（茶色のマス）は、<b>3ターン歩けて、つぎの2ターンは海</b>になる。満ちたときに、ひがたにいた部隊は、<b>岸へ流されて、7の損害</b>。3ターンめには、マスの色が青くなって知らせる。<b>まん中の島</b>で待ち、つぎの引き潮（6〜8ターンめ）に、奥の<b>盛り土の村</b>へ3部隊が上がれば勝ち。敵も、海はわたれない。',
@@ -4827,7 +4846,7 @@ function scoreHTML(c){return `<div class="sc"><div class="gr ${c.g}">${c.g}</div
 async function countUp(el,bar,v,d=.9){await tween(d,k=>{const e=ease(k);el.textContent=Math.round(v*e);bar.style.width=(v*e)+'%';});el.textContent=v;bar.style.width=v+'%';}
 function resultDialog(sc,why){return new Promise(async res=>{
  const r=$('#res'),g=$('#rgl'),go=$('#rgo'),v1=Math.round(sc.sp/40*100),v2=Math.round(sc.r*100);
- $('#rh').textContent=BD.winH||'勝利';$('#rs1').textContent=0;$('#rs2').textContent=0;$('#rs1b').style.width=0;$('#rs2b').style.width=0;
+ $('#rh').textContent=BD.winH||'勝利';/* 見出しだけでは勝ちか負けかわからないので、上に札を出す（km さん 12/30） */$('#rkati').hidden=!BD.winH;$('#rkati').textContent=why?'勝ちきれなかった':'勝利';$('#rkati').classList.toggle('mu',!!why);{const n=(BD.winH||'勝利').length,h=$('#rh');h.style.whiteSpace='nowrap';if(n>4){h.style.letterSpacing='.08em';h.style.textIndent='.08em';h.style.fontSize=`min(${(62/n).toFixed(1)}vw,${Math.round(250/n)}px)`;}else h.style.letterSpacing=h.style.textIndent=h.style.fontSize='';}$('#rs1').textContent=0;$('#rs2').textContent=0;$('#rs1b').style.width=0;$('#rs2b').style.width=0;
  $('#rs1s').textContent=`${F.turn}ターン（目安 ${BD.par}）`;$('#rs2s').textContent=`退いた部隊 ${sc.lost}`;
  g.className='';g.textContent=sc.g;$('#rnote').textContent='';go.classList.remove('on');r.classList.add('on');
  let skip=false;r.onclick=()=>{skip=true;};

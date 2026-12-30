@@ -11,6 +11,10 @@ function mkUnitsKI(){
 }
 const HIG=()=>{const L=[];MAPKI.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='o')L.push([x,y]);}));return L;};
 function sioIro(k){const c={hi:['#a08e6c','#978564'],mi:['#7c9098','#74888f'],ta:['#4c7f9a','#477892']}[k];for(const [x,y] of HIG()){const t=TILES[y*W+x];if(t){t.material=t.material.slice();t.material[2]=M(c[(x+y)%2]);}}}
+/* マスの説明と、部隊の札に、潮のことを出す（km さん 12/30）。p＝周期の何ターンめか（0〜2 引き潮、3〜4 満ち潮） */
+const sioP=()=>(F.turn-1)%5,isHig=(x,y)=>MAPKI[y]&&MAPKI[y][x]==='o';
+const sioTx=(x,y)=>{if(!isHig(x,y))return '';const p=sioP();return p>2?`いまは海で、わたれない。${p===4?'つぎのターン':'2ターンあと'}に潮が引いて、歩けるようになる。`:p===2?'守-1。<b class="abu">つぎのターンのはじめに、海になる！ のこっていた部隊は、岸へ流されて、戦意が7へる。</b>':`守-1。${3-p}ターンあとのはじめに、海になる。のこっていた部隊は、岸へ流されて、戦意が7へる。`;};
+const sioTag=u=>isHig(u.x,u.y)&&sioP()<3?(sioP()===2?'つぎのターン、潮に流される 戦意-7':`あと${2-sioP()}ターンは安全。そのあと潮が満ちる`):'';
 async function turnKI(){const t=F.turn,p=(t-1)%5;S.busy=true;
  if(t===1){sioIro('hi');F.sio='hi';}
  if(p===2){sioIro('mi');if(t<5)await talk(T12A);for(const u of U)if(u.side==='r'&&!u.gone&&MAP[u.y][u.x]==='o')pop(u,'潮が来る！','r');}

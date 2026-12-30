@@ -23,6 +23,9 @@ function logMark(){
  if(LOGG)LOGG.parent&&LOGG.parent.remove(LOGG);LOGG=new THREE.Group();BT.fx.add(LOGG);
  for(const [id,x] of F.log||[]){if(!U.some(u=>u.id===id&&!u.gone))continue;for(const y of LOGR(x)){const p=wp(x,y),m=new THREE.Mesh(geo('lgm',()=>new THREE.PlaneGeometry(.94,.94).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:'#ff4a2a',transparent:true,opacity:.42,depthWrite:false}));m.position.set(p.x,p.y+.02,p.z);m.renderOrder=1;m.userData.noPick=1;LOGG.add(m);const v=new THREE.Mesh(geo('lgv',()=>{const s=new THREE.Shape();s.moveTo(-.2,-.12);s.lineTo(0,.12);s.lineTo(.2,-.12);s.lineTo(.2,0);s.lineTo(0,.24);s.lineTo(-.2,0);return new THREE.ShapeGeometry(s).rotateX(-Math.PI/2).rotateY(Math.PI);}),new THREE.MeshBasicMaterial({color:'#fff0d8',transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide}));v.position.set(p.x,p.y+.03,p.z);v.renderOrder=2;v.userData.noPick=1;LOGG.add(v);}}
 }
+/* マスの説明と、部隊の札に、あぶない所を出す（km さん 12/30） */
+const maruAt=(x,y)=>(F.log||[]).some(([id,c])=>c===x&&U.some(u=>u.id===id&&!u.gone)&&LOGR(x).includes(y));
+const maruTx=(x,y)=>maruAt(x,y)?'<b class="abu">つぎのターンのはじめに、ここへ丸太が落ちてくる。最初に当たった部隊は、戦意が8へる。</b>':'';
 async function logRoll(){
  const L=F.log||[];F.log=[];logMark();
  for(const [id,x] of L){if(!U.some(u=>u.id===id&&!u.gone))continue;const ys=LOGR(x);let t=null,yn=ys[ys.length-1];for(const y of ys){const o=unitAt(x,y);if(o){t=o;yn=y;break;}}
