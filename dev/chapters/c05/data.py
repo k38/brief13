@@ -38,7 +38,7 @@ NAMES="sisu:'司祭',hessi:'ヘッシ',waka:'むこう岸の若者',taisx:'川�
 MAPR=''' const FRI=[9.27,51.13],SGB=[7.48,51.42],BRU=[9.36,51.76],LIB=[8.62,52.31],OKR=[10.55,52.05],PDB=[8.75,51.72],SRG=[-.88,41.65];
  R.fri=grp(route([[9.6,51.75],[9.5,51.45],[9.33,51.25]],blu(),.06));R.fri.add(hring(...FRI,'#ffd25a',.6),hring(...ERZ,'#9ad0ff',.5));R.fri.children[1].userData.at=1;
  R.bru=grp(route([[6.5,50.9],[7.0,51.25],[7.4,51.4]],red,.07),route([[7.55,51.42],[8.2,51.4],[8.78,51.45]],red,.07),route([[8.95,51.5],[9.15,51.65],[9.3,51.74]],red,.07));R.bru.add(hring(...SGB,'#ffffff',.5),hring(...ERZ,'#ffffff',.5),hring(...BRU,'#ffd25a',.6));R.bru.children[5].userData.at=1;
- R.oke=grp(route([[9.4,51.8],[9.9,51.98],[10.45,52.04]],red,.06));R.oke.add(hring(...BRU,'#ffffff',.5),hring(...OKR,'#ffd25a',.6));R.oke.children[2].userData.at=1;
+ R.oke=grp(route([[9.4,51.8],[9.9,51.98],[10.45,52.04]],red,.06));R.oke.add(hring(...BRU,'#ffffff',.5),hring(...OKR,'#ffd25a',.6));R.oke.children[2].userData.at=1;R.oke.add(kawaObi(RV.oker,.03,rm));
  R.fru=grp(route([[7.6,48.3],[8.6,46.8],[9.6,45.7],[12.8,46.0]],red,.13));R.fru.add(hring(13.2,46.05,'#ffd25a',1.1));R.fru.children[1].userData.at=1;
  R.fru2=grp(route([[12.9,46.4],[11.2,47.6],[9.0,49.4],[8.82,51.1]],red,.12));R.fru2.add(hring(...ERZ,'#9ad0ff',1.0));R.fru2.children[1].userData.at=1;
  R.esp=grp(route([[8.5,51.4],[5.6,49.0],[2.6,46.4],[.2,43.9],[-.7,42.0]],ym,.17));R.esp.add(hring(...PDB,'#ffffff',1.2),hring(...SRG,'#ffd25a',1.4));R.esp.children[2].userData.at=1;'''
