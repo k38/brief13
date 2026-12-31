@@ -38,16 +38,17 @@ NAMES="sisu:'司祭',hessi:'ヘッシ',waka:'むこう岸の若者',taisx:'川�
 MAPR=''' const FRI=[9.27,51.13],SGB=[7.48,51.42],BRU=[9.36,51.76],LIB=[8.62,52.31],OKR=[10.55,52.05],PDB=[8.75,51.72],SRG=[-.88,41.65];
  R.fri=grp(route([[9.6,51.75],[9.5,51.45],[9.33,51.25]],blu(),.06));R.fri.add(hring(...FRI,'#ffd25a',.6),hring(...ERZ,'#9ad0ff',.5));R.fri.children[1].userData.at=1;
  R.bru=grp(route([[6.5,50.9],[7.0,51.25],[7.4,51.4]],red,.07),route([[7.55,51.42],[8.2,51.4],[8.78,51.45]],red,.07),route([[8.95,51.5],[9.15,51.65],[9.3,51.74]],red,.07));R.bru.add(hring(...SGB,'#ffffff',.5),hring(...ERZ,'#ffffff',.5),hring(...BRU,'#ffd25a',.6));R.bru.children[5].userData.at=1;
- R.oke=grp(route([[9.4,51.8],[9.9,51.98],[10.45,52.04]],red,.06));R.oke.add(hring(...BRU,'#ffffff',.5),hring(...LIB,'#9ad0ff',.5),hring(...OKR,'#ffd25a',.6));R.oke.children[3].userData.at=1;
- R.fru=grp(route([[7.6,48.3],[8.6,46.8],[9.6,45.7],[12.8,46.0]],red,.13),route([[12.9,46.4],[11.2,47.6],[9.0,49.4],[8.7,51.4]],red,.13));R.fru.add(hring(13.2,46.05,'#ffd25a',1.1),hring(...PDB,'#9ad0ff',1.1));R.fru.children[2].userData.at=.5;R.fru.children[3].userData.at=1;
+ R.oke=grp(route([[9.4,51.8],[9.9,51.98],[10.45,52.04]],red,.06));R.oke.add(hring(...BRU,'#ffffff',.5),hring(...OKR,'#ffd25a',.6));R.oke.children[2].userData.at=1;
+ R.fru=grp(route([[7.6,48.3],[8.6,46.8],[9.6,45.7],[12.8,46.0]],red,.13));R.fru.add(hring(13.2,46.05,'#ffd25a',1.1));R.fru.children[1].userData.at=1;
+ R.fru2=grp(route([[12.9,46.4],[11.2,47.6],[9.0,49.4],[8.82,51.1]],red,.12));R.fru2.add(hring(...ERZ,'#9ad0ff',1.0));R.fru2.children[1].userData.at=1;
  R.esp=grp(route([[8.5,51.4],[5.6,49.0],[2.6,46.4],[.2,43.9],[-.7,42.0]],ym,.17));R.esp.add(hring(...PDB,'#ffffff',1.2),hring(...SRG,'#ffd25a',1.4));R.esp.children[2].userData.at=1;'''
 LAB='''L('フリッツラー',9.35,50.92,'big',.1,'fri'),L('エーレスブルク',8.65,51.65,'hl',.1,'fri|bru'),L('ザクセン人',10.0,51.75,'hl',.1,'fri'),L('フランク王国',8.3,50.55,'pv',.2,'fri'),
   L('ジーブルク',7.3,51.65,'hl',.1,'bru'),L('ヴェーザー川',9.0,52.02,'big',.1,'bru'),L('ライン川',7.35,50.75,'sea',.1,'bru'),
-  L('オーカー川',10.55,52.28,'big',.1,'oke'),L('リュベッケ',8.6,52.52,'big',.1,'oke'),L('ヴェーザー川',9.15,51.6,'sea',.1,'oke'),L('カール',9.9,51.82,'hl',.1,'oke'),
-  L('フリウリ',12.6,45.4,'big',.3,'fru'),L('ザクセン',9.0,52.6,'big',.3,'fru'),L('アルプス山脈',8.4,46.0,'pv',.8,'fru'),
+  L('オーカー川',10.55,52.28,'big',.1,'oke'),L('ヴェーザー川',9.15,51.6,'sea',.1,'oke'),L('カール',9.9,51.82,'hl',.1,'oke'),
+  L('フリウリ',12.6,45.4,'big',.3,'fru'),L('ザクセン',9.6,52.9,'pv',.3,'fru2'),L('エーレスブルク',8.8,51.9,'big',.3,'fru2'),L('アルプス山脈',8.4,46.0,'pv',.8,'fru|fru2'),L('カール',10.4,48.9,'hl',.2,'fru2'),
   L('パーダーボルン',8.4,52.6,'big',.3,'esp'),L('ピレネー山脈',2.2,42.2,'pv',.6,'esp'),L('サラゴサ',.6,40.9,'big',.3,'esp'),L('フランク王国',4.6,47.8,'hl',.3,'esp')'''
-CAM="fri:cm(9.15,51.05,11,5.5),bru:cm(8.2,51.35,15,7),oke:cm(9.55,51.85,12.5,6),fru:cm(10.2,48.0,50,18),esp:cm(3.9,46.2,66,23)"
-TEXV="fru:'hut',esp:'hut'"
+CAM="fri:cm(9.15,51.05,11,5.5),bru:cm(8.2,51.35,15,7),oke:cm(9.55,51.85,12.5,6),fru:cm(10.4,47.2,42,15),fru2:cm(10.2,49.4,42,15),esp:cm(3.9,46.2,66,23)"
+TEXV="fru:'hut',fru2:'hut',esp:'hut'"
 BATTLE=''' wese:{id:'wese',pside:'カールの軍',name:'ヴェーザー川の戦い',era:'775年',par:8,map:MAPWE,pre:B5,units:mkUnitsWE,decor:decorWE,onTurn:turnWE,onEnemy:enemyWE,capt:'I',captN:3,captPop:'土手の上へ！',captT:KATI5,ume:true,umeW:u=>u.dai,umeL:'舟をつないで、橋をのばす',umeP:'橋がのびた！',umeC:'g',umeF:hasiF,te:{I:1},td:{r:-3},gcol:'#8a9a56',minR:.25,arrow:2,winH:'両岸をとった',eauraT:'おさのはげまし',
   duel:[['hero','os',DU51]],
   tn:{P:'草地',F:'林',R:'ヴェーザー川',r:'浅瀬',X:'深い川（橋をかける所）',g:'舟の橋',I:'土手の上'},tx:{R:'深くてわたれない',r:'水の中。進みにくく、守-3',X:'となりの「大工の兵」が、舟をつないで橋にできる',g:'舟をならべた橋。ふつうに歩ける',I:'ここに3部隊が入ると勝ち。低い所を攻めると 攻+2',F:'守+1・進みにくい'},top:{P:['#93a25a','#8d9c54'],F:['#647e40','#688244'],I:['#b0b06c','#a8a864'],g:['#4f8296','#4f8296'],X:['#4f8296','#4f8296'],r:['#8fb0ac','#88aaa6']},

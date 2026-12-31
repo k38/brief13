@@ -6,7 +6,8 @@
  R.fra=grp();R.fra.add(hring(...PON,'#ffd25a',1.4));
  R.alp=grp(route([[12.4,42.1],[11.2,43.8],[9.3,45.1],[7.6,45.6]],ym,.16),route([[7.2,45.9],[6.9,46.3],[6.0,47.2],[4.95,48.5]],ym,.16));R.alp.add(hring(...ROM,'#ffffff',1.2),hring(7.17,45.87,'#ff7a5a',.9),hring(...PON,'#ffd25a',1.1));R.alp.children[3].userData.at=1;R.alp.children[4].userData.at=2;
  R.muk=grp(route([[4.85,48.62],[5.2,48.1],[5.5,47.6],[5.75,47.35]],red,.11),route([[6.95,46.3],[6.5,46.75],[6.0,47.15]],ym,.11));R.muk.add(hring(...PON,'#ffffff',.9));
- R.tik=grp(route([[4.8,48.4],[5.2,46.6],[6.0,45.5],[7.4,45.1],[8.8,45.15]],red,.16),route([[3.0,48.4],[2.0,47.2],[1.4,46.0],[1.0,45.2]],red,.16));R.tik.add(hring(...ROM,'#ffffff',1.2));
+ R.tik=grp(route([[4.8,48.4],[5.2,46.6],[6.0,45.5],[7.4,45.1],[8.8,45.15]],red,.16));R.tik.add(hring(...ROM,'#ffffff',1.2));
+ R.tik2=grp(route([[3.0,48.4],[2.0,47.2],[1.4,46.0],[1.0,45.2]],red,.13));R.tik2.add(hring(1.0,45.0,'#ffd25a',2.2));R.tik2.children[1].userData.at=1;
  R.wake=grp(hring(3.0,49.58,'#ffffff',.8),hring(3.33,49.38,'#ffd25a',.8));
  R.aki=grp();R.aki.add(hring(1.0,45.9,'#ffd25a',2.6));
  R.mon=grp(route([[1.0,49.2],[.8,48.3],[.4,47.5],[.05,47.05]],red,.12),route([[3.2,49.2],[2.6,48.0],[1.4,47.2],[.25,46.9]],grn(),.12));R.mon.add(hring(...MON,'#ffd25a',.8));

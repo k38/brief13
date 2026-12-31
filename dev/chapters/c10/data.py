@@ -28,9 +28,9 @@ YOMI='裁判:さいばん 証言:しょうげん 証拠:しょうこ 証人:し�
 NAMES="kart:'息子カール',tass:'タッシロ',liut:'リウトペルガ',megi:'メギンフレト',avaa:'カンプの守り手',avab:'クメオベルクの守り手'"
 MAPR=''' const LEC=[10.9,48.2],REB=[12.1,49.02],INF=[11.45,48.75],BOZ=[11.35,46.5],ENS=[14.48,48.2],KMP=[15.9,48.35],RAB=[17.6,47.7];
  R.bai=grp(route([[8.4,49.6],[9.6,48.8],[10.8,48.25]],red,.08),route([[10.6,50.4],[11.2,49.4],[11.42,48.85]],red,.08),route([[11.0,45.5],[11.2,46.1],[11.35,46.45]],red,.08));R.bai.add(hring(...LEC,'#ffd25a',.8),hring(...REB,'#6ab4f0',.8));R.bai.children[3].userData.at=1;
- R.dan=grp(route([[12.2,48.95],[13.3,48.5],[14.5,48.15],[15.9,48.2],[16.8,47.9],[17.5,47.72]],red,.1));R.dan.add(hring(...REB,'#ffffff',.7),hring(...ENS,'#ffffff',.5),hring(...KMP,'#ff7a5a',.8),hring(...RAB,'#ffd25a',.8));R.dan.children[3].userData.at=.6;R.dan.children[4].userData.at=1;'''
+ R.dan=grp(route([[12.2,48.95],[13.3,48.5],[14.5,48.15],[15.6,48.28]],red,.1));R.dan.add(hring(...REB,'#ffffff',.7),hring(...KMP,'#ff7a5a',.8));R.dan.children[2].userData.at=1;'''
 LAB='''L('カール',8.9,49.75,'hl',.1,'bai'),L('東の軍',11.0,50.7,'hl',.1,'bai'),L('イタリアの軍',11.3,45.2,'hl',.1,'bai'),L('レヒ川',10.3,47.9,'big',.1,'bai'),L('バイエルン',12.6,48.5,'big',.1,'bai'),
-  L('レーゲンスブルク',12.3,49.4,'hl',.1,'dan'),L('エンス川',14.4,47.7,'hl',.1,'dan'),L('とりで',15.9,48.8,'big',.1,'dan'),L('ラーブ川',17.5,47.2,'hl',.1,'dan'),L('アヴァール',17.7,46.6,'big',.1,'dan'),L('ドナウ川',13.6,48.9,'sea',.1,'dan')'''
+  L('レーゲンスブルク',12.3,49.4,'hl',.1,'dan'),L('とりで',15.9,48.8,'big',.1,'dan'),L('アヴァール',17.7,46.7,'big',.1,'dan'),L('ドナウ川',13.6,48.9,'sea',.1,'dan')'''
 CAM="bai:cm(10.9,47.6,32,11),dan:cm(15.4,47.4,38,13)"
 BATTLE=''' dona:{id:'dona',pside:'カールの軍',name:'ドナウ川のとりで',era:'791年',par:9,map:MAPDN,pre:BT10,units:mkUnitsDN,decor:decorDN,onTurn:turnDN,fune:1,kill:['ka','ku'],killT:KATI10,te:{A:1,Q:1,I:0,g:0},td:{A:1,g:-1},tc:{A:2,g:1},gcol:'#90944e',minR:.25,hiki:1.1,arrow:2,winH:'とりでを取った',eauraT:'守り手のはげまし',
   duel:[['hero','ku',DU101]],

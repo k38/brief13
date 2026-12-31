@@ -28,7 +28,7 @@ NAMES="teod:'テオデリヒ',ful:'フルダの修道士',widu:'ヴィドゥキ�
 MAPR=''' const BOH=[6.62,51.84],MED=[8.95,52.3];
  R.rhi=grp(route([[9.2,52.6],[8.85,52.0],[8.75,51.75]],blu(),.08),route([[8.55,51.6],[7.8,51.2],[7.1,50.98]],blu(),.08),route([[7.08,50.85],[7.25,50.6],[7.55,50.4]],blu(),.08));R.rhi.add(hring(...PDB,'#ff9a5a',.7),hring(...DEU,'#ff9a5a',.7));R.rhi.children[4].userData.at=.66;
  R.med=grp(route([[6.75,51.9],[7.8,52.1],[8.75,52.27]],red,.09),route([[9.1,52.3],[10.4,52.4],[11.4,52.35]],red,.09));R.med.add(hring(...BOH,'#ffffff',.7),hring(...MED,'#ffd25a',.7));R.med.children[3].userData.at=.5;'''
-LAB='''L('パーダーボルン',9.0,51.5,'hl',.1,'rhi'),L('ドイツの町',6.5,51.15,'big',.1,'rhi'),L('ケルン',6.55,50.75,'hl',.1,'rhi'),L('ライン川',7.9,50.05,'sea',.1,'rhi'),L('ザクセン',9.4,52.35,'big',.1,'rhi'),
+LAB='''L('パーダーボルン',9.0,51.5,'hl',.1,'rhi'),L('ケルン',6.55,50.75,'hl',.1,'rhi'),L('ライン川',7.9,50.05,'sea',.1,'rhi'),L('ザクセン',9.4,52.35,'big',.1,'rhi'),
   L('ボホルト',6.7,51.5,'big',.1,'med'),L('メドフリ',9.0,52.65,'big',.1,'med'),L('ヴェーザー川',9.5,51.75,'sea',.1,'med'),L('エルベ川',11.3,52.75,'sea',.1,'med')'''
 CAM="rhi:cm(8.0,51.35,21,8),med:cm(8.75,51.9,26,10)"
 BATTLE=''' boho:{id:'boho',pside:'カールの軍',name:'ボホルトの戦い',era:'779年',par:8,map:MAPBO,pre:B7,units:mkUnitsBO,decor:decorBO,onTurn:turnBO,onEnemy:enemyBO,capt:'I',captN:3,captPop:'さいごの壁へ！',captT:KATI7,te:{A:1,Q:1,I:1},td:{A:1},tc:{A:2,F:3,o:3},gcol:'#8a9254',minR:.25,hiki:1.12,arrow:2,winH:'壁をこえた',eauraT:'ヴィドゥキントのはげまし',
