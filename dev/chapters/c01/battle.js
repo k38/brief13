@@ -25,7 +25,7 @@ function decorDO(g){
  for(let i=0;i<34;i++)ad(zoki(rr(1.2,1.9)),(i%2?1:-1)*rr(W/2+.8,W/2+7),0,rr(-H/2+1,H/2+2));
  for(const [x,z,r,h] of [[-12,-27,9,3],[-1,-30,11,3.4],[11,-27,9,2.8]])hillAt(g,x,z,r*1.4,h*.7,'#7f8c56',.5);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],p=wp(x,y);if(c==='P'&&rnd()<.5)for(let k=0;k<3;k++){const m=mesh(cone(.018,.13,4),M(k%2?'#9aa05a':'#7f8f4c'),p.x+rr(-.42,.42),.06,p.z+rr(-.42,.42),false);np(m);g.add(m);}}
- kawaBan(g,-H/2-4.2,-H/2+1,['#4f8296','#40707f'],{oku:1,isi:1,gc:'#8f9c58',sd:7201});
+ kawaBan(g,-H/2-4.2,-H/2+1,['#31618a','#2c5878'],{oku:1,isi:1,gc:'#8f9c58',sd:7201});
  /* 岸の小舟と、フナルドの乗った舟 */HUNF=new THREE.Group();HUNF.add(place(kobune(),0,0,0,Math.PI/2,1.25));HUNF.add(place(soldier('hunk'),0,.1,0,Math.PI,1.3),place(soldier('ros'),.62,.1,0,Math.PI/2,1.2));{const f=hata('hu');place(f,-.45,.08,0,0,1.1);HUNF.add(f);}ad(HUNF,-1.5,.0,-H/2-1.0,0,1);
  for(const [x,z,r] of [[1.6,-H/2-.75,1.2],[2.9,-H/2-1.3,1.8]])ad(kobune(),x,.0,z,r,1.2);
  for(const [x,z,c] of [[-1.6,.9,'#a8352c'],[.2,1.2,'#a89a7a'],[2.0,1.0,'#2a4a86']])ad(tento('#d8ccb0',c),x,0,H/2+z+.3,0,.85);ad(hata('ka'),-.7,0,H/2+.35,0,1.3);

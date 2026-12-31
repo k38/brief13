@@ -25,6 +25,6 @@ function decorHA(g){const np=o=>o.traverse(q=>q.userData.noPick=1),ad=(o,x,y,z,r
  for(let i=0;i<50;i++){const s=i%2?1:-1;D.add(place(kigi(1.3+r()*.7,['#5a783e','#688648','#4e6a38'][i%3]),s*(W/2+1.0+r()*6),0,-H/2+2+r()*9,r()*6));}for(let i=0;i<24;i++)D.add(place(kigi(1.4+r()*.7,['#56743e','#648248','#4b6638'][i%3]),(r()*2-1)*10,0,-H/2-1.2-r()*4,r()*6));
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],p=wp(x,y);if(c==='P'&&r()<.55)for(let k=0;k<3;k++){D.add(mesh(cone(.018,.13,4),M(k%2?'#a8ae60':'#848e4a'),p.x+(r()-.5)*.84,p.y+.06,p.z+(r()-.5)*.84,false));}if(c==='o')for(let k=0;k<7;k++){const m=mesh(cone(.016,.3+r()*.16,4),M(['#8a9a4a','#a09a5a'][k%2]),p.x+(r()-.5)*.8,p.y+.15,p.z+(r()-.5)*.8,false);m.rotation.z=(r()-.5)*.3;D.add(m);}}
  const b=baked('hakaza',()=>D);np(b);g.add(b);
- kawaBan(g,-5,-4,['#4f8296','#40707f'],{isi:1,gc:'#8f9c58',sd:9883});
+ kawaBan(g,-5,-4,['#31618a','#2c5878'],{isi:1,gc:'#8f9c58',sd:9883});
  for(const [x,z,q,h] of [[-13,-28,9,3],[0,-32,11,3.4],[12,-28,9,3]])hillAt(g,x,z,q*1.4,h*.7,'#8a9a68',.5);
  for(const [x,z,c] of [[-1.9,1.0,'#a8352c'],[.2,1.3,'#c8a040'],[2.2,1.0,'#2a4a86']])ad(tento('#d8ccb0',c),x,0,H/2+z+.3,0,.85);ad(hata('ka'),-.8,0,H/2+.4,0,1.3);}

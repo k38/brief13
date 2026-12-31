@@ -32,9 +32,11 @@ function decorSU(g){const np=o=>o.traverse(q=>q.userData.noPick=1),D=new THREE.G
   if(c==='v')for(let k=0;k<4;k++)bx(D,.7,.05,.14,['#a89a80','#938770'][k%2],p.x,p.y+.03+k*.012,p.z+.33-k*.21,0,(r()-.5)*.1);
   if(c==='I'&&(y===0||y===1)&&(x===4||x===5)&&r()<.0)A(tento('#e2d6ba','#3a6a5a'),p.x,p.y,p.z);}
  /* 壁：川から、がけまで */for(const x of [0,1,2,5]){A(kabeS(.99,.86),wp(x,3).x,0,wp(x,3).z+.12,0,1);}const G=new THREE.Group();G.add(place(kabeMon(1.0,0),wp(3,3).x+.5,0,wp(3,3).z+.1,0,1));D.add(G);for(const x of [1,5])A(oyumi(),wp(x,3).x+.0,.9,wp(x,3).z+.2,Math.PI,.62);
+ /* 川の上の壁：水を通す、低いアーチ */{const p=wp(0,3),z=p.z+.505;for(let x=0;x<6;x++){const q=wp(x,3);isiFc(D,r,['#a49c8c','#8f8778','#b0a896','#99917f'],.99,q.y-.01,q.x,0,q.z+.487,0,.9,{h:.17,l:.3});}for(let i=0;i<9;i++){const a=(i+.5)/9*Math.PI;bx(D,.12,.12,.06,['#b4ac9a','#a49c8c','#99917f'][i%3],p.x-Math.cos(a)*.33,.02+Math.sin(a)*.4,z+.02,0,0,Math.PI/2-a);}const h=new THREE.Shape();h.moveTo(-.29,0);h.absellipse(0,0,.29,.36,Math.PI,0,true);D.add(mesh(new THREE.ShapeGeometry(h,10),M('#1f2a30',{side:THREE.DoubleSide}),p.x,.015,z+.012,false));}
  for(const [x,z,c,q] of [[-2.9,-1.4,'#3a6a5a',.1],[-.6,-1.6,'#c8b070',0],[1.5,-1.4,'#3a6a5a',-.1]])A(tento('#e2d6ba',c),x,0,-H/2+z,q,.9);
  for(let i=0;i<30;i++){const x=-(W/2+1.0+r()*5),h=(-x-4.6)*.75;A(kigi(1.2+r()*.6,['#54704a','#5f7c4e','#4a6642'][i%3]),x,Math.max(0,h)*.9,-H/2-1+r()*(H+3),r()*6,1.2);}
  const b=baked('sukaza',()=>D);np(b);g.add(b);
  const s1=new THREE.Group(),s2=new THREE.Group();gake(s1,'su',1,0,H/2+1,-H/2-6,{h:6.5,ki:.35});s1.position.set(W/2+.05,.75,0);gake(s2,'sul',-1,0,H/2+2,-H/2-6,{h:6,ki:.3});s2.position.set(-W/2-.35,-.02,0);np(s1);np(s2);g.add(s1,s2);
+ /* 左の川：がけのすそを、盤の外まで流れる */kawaTate(g,-4.0,-3.03,{sd:3193,mg:[0,0],gc:'#9a9a6a',c:'#4a86a0',L:.25});
  for(const [x,z,c] of [[-2.0,1.0,'#a8352c'],[.6,1.3,'#c8a040']]){const t=tento('#d8ccb0',c);place(t,x,0,H/2+z+.3,0,.85);np(t);g.add(t);}{const f=hata('ka');place(f,-.7,0,H/2+.4,0,1.3);np(f);g.add(f);}
  for(const [x,z,R,h,sd] of [[-6,22,11,7.6,3],[5,25,12,9.6,8]]){const m=yukiYama(x,-H/2-z,R,h,sd,'#8f9c78',{k:.4,i:'#6c757a',i2:'#8b938c',s:'#e8edf0',n:44,m:13});np(m);g.add(m);}}

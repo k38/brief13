@@ -34,7 +34,7 @@ function decorWE(g){const np=o=>o.traverse(q=>q.userData.noPick=1),ad=(o,x,y,z,r
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],p=wp(x,y);if((c==='P'||c==='I')&&r()<.5)for(let k=0;k<3;k++){const m=mesh(cone(.018,.13,4),M(k%2?'#a4b060':'#82944c'),p.x+(r()-.5)*.84,p.y+.06,p.z+(r()-.5)*.84,false);D.add(m);}}
  for(const s of [-1,1]){const p=wp(5,5),q=wp(5,3);for(const z of [p.z+.62,q.z-.62])cy(D,.05,.06,.5,'#6a4a2c',p.x+s*.4,.25,z,0,0,0,7);}
  const b=baked('wekaza',()=>D);np(b);g.add(b);
- kawaBan(g,-2,1,['#4f8296','#40707f'],{isi:1,gc:'#8f9c58',sd:7501});
+ kawaBan(g,-2,1,['#31618a','#2c5878'],{isi:1,gc:'#8f9c58',sd:7501});
  for(let y=3;y<=5;y++){const p=wp(5,y),o=funaB();place(o,p.x,.0,p.z,0,1);o.visible=false;o.userData.z=p.z;np(o);g.add(o);HASB[key(5,y)]=o;}
  for(const [x,z,q] of [[2.6,1.35,1.2],[3.3,1.5,1.9]])ad(kobune(),x,.0,z,q,.95);
  for(const [x,z,q,h] of [[-13,-28,9,3],[0,-32,11,3.4],[12,-28,9,3]])hillAt(g,x,z,q*1.4,h*.7,'#8a9a68',.5);
