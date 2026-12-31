@@ -11,7 +11,7 @@ async def main():
       await pg.goto('http://localhost:8765/test.html?debug=1');await pg.wait_for_timeout(400)
       await pg.evaluate("localStorage.setItem('karl_v1',JSON.stringify({clear:{},best:{},seen:{ev:{},pp:{},intro:1}}))")
       await pg.reload();await pg.wait_for_timeout(2500);await pg.add_style_tag(content='#dbgB{display:none!important}')
-      await pg.click('#bB');await pg.wait_for_timeout(300);await pg.click(f'#card button[data-v=b{c}]');await pg.evaluate('()=>{window.__nodraw=1}')
+      await pg.click('#bB');await pg.wait_for_timeout(300);await pg.click(f'#card button[data-v={'m'+c[:-1] if c.endswith('m') else 'b'+c}]');await pg.evaluate('()=>{window.__nodraw=1}')
       for i in range(200):
         if await pg.is_visible('#dlg.on'): await pg.evaluate("()=>document.querySelector('#dlg').click()");await pg.wait_for_timeout(80);continue
         if await pg.is_visible('#chap.on'): await pg.evaluate("()=>document.querySelector('#chap').click()");await pg.wait_for_timeout(300);continue
